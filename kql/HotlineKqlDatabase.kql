@@ -1,0 +1,178 @@
+// Creates the tables and functions of HotlineKqlDatabase, the KQL database of the North Pole Hotline.
+// Run it in a KQL queryset of HotlineKqlDatabase: place the cursor in the script, and select Run.
+// You can run it again: it creates only the tables that don't exist yet, and keeps their data.
+// It creates or updates every function. The functions are created with skipvalidation, so the
+// order doesn't matter, but the OneLake shortcuts to SilverLakehouse (Child, CurrentNiceScore,
+// Household, Region and ScoreBand) must exist before you query them.
+// This script is generated from the KQL database of our Fabric workspace.
+.execute database script <|
+.create-merge table BehaviourReport (EventId:string, EventType:string, Reported:datetime, CountryCode:string, ChildId:string, ReporterType:string, ReporterId:string, ReporterChildId:string, BehaviourCode:string, BehaviourDescription:string, Severity:int, SchemaVersion:int, AppVersion:string, Scenario:string) with (folder = "Reports", docstring = "Behaviour reports from the North Pole Hotline, one row for each event as it arrived") 
+.create-merge table ScoreFold (CountryCode:string, FoldedThroughIngestedAt:datetime, FoldedAtUtc:datetime) with (folder = "Reports", docstring = "Ingestion time of the last report that each nightly fold folded into CurrentNiceScore") 
+.create-or-alter function with (folder = "Rules", docstring = "Behaviour reports with validation, trust weight, spam dampening, and score change", skipvalidation = "true") ScoredReports(lookback:timespan=time(2.00:00:00)) {
+    ScoredReportsFor(ReportedChildren(lookback), lookback)
+}
+.create-or-alter function with (folder = "Rules", docstring = "The live score after each accepted report since the last nightly fold", skipvalidation = "true") LiveScoreSteps(lookback:timespan=time(2.00:00:00)) {
+    LiveScoreStepsFor(ReportedChildren(lookback), lookback)
+}
+.create-or-alter function with (folder = "Rules", docstring = "The live Nice Score of each child with reports since the last nightly fold", skipvalidation = "true") LiveNiceScore(lookback:timespan=time(2.00:00:00)) {
+    LiveNiceScoreFor(ReportedChildren(lookback), lookback)
+}
+.create-or-alter function with (folder = "Rules", docstring = "Each change of a child\'s live list placement since the last nightly fold", skipvalidation = "true") ListChanges(lookback:timespan=time(2.00:00:00)) {
+    ListChangesFor(ListChangeCandidates(lookback), lookback)
+}
+.create-or-alter function with (folder = "Rules", docstring = "The ChildId of every child with reports in the lookback", skipvalidation = "true") ReportedChildren(lookback:timespan=time(2.00:00:00)) {
+    BehaviourReport
+    | where ingestion_time() > ago(lookback)
+    | distinct ChildId
+}
+.create-or-alter function with (folder = "Rules", docstring = "The household, city, region, and time zone of the given children. Reads only the rows of those children from the silver shortcuts.", skipvalidation = "true") ChildPlaces(children:(ChildId:string)) {
+    // Filter the shortcuts while they are read, so that a query holds only the rows of these children in memory,
+    // not the whole Child and Household tables.
+    let Children = materialize(
+        external_table("Child")
+        | where ChildId in~ (children | project ChildId)
+        | project ChildId = tolower(ChildId), HouseholdId = tolower(HouseholdId));
+    let Households = external_table("Household")
+        | where HouseholdId in~ (Children | distinct HouseholdId)
+        | project HouseholdId = tolower(HouseholdId), CityId = tolower(CityId), RegionCode, HouseholdCountryCode = CountryCode;
+    Children
+    | join kind=inner (Households) on HouseholdId
+    | join kind=leftouter (external_table("Region") | project HouseholdCountryCode = CountryCode, RegionCode, TimeZone) on HouseholdCountryCode, RegionCode
+    | project ChildId, HouseholdId, CityId, RegionCode, TimeZone
+}
+.create-or-alter function with (folder = "Rules", docstring = "The trust weight of each reporter type", skipvalidation = "true") TrustWeights() {
+    datatable(ReporterType:string, TrustWeight:decimal)
+    [
+        "scoutElf", 1.00,
+        "teacher", 0.80,
+        "parent", 0.60,
+        "grandparent", 0.30,
+        "sibling", 0.15,
+        "self", 0.00
+    ]
+}
+.create-or-alter function with (folder = "Rules", docstring = "Behaviour reports about the given children, with validation, trust weight, spam dampening, and score change", skipvalidation = "true") ScoredReportsFor(children:(ChildId:string), lookback:timespan=time(2.00:00:00)) {
+    // Event Hubs delivers at least once, so keep the first arrival of each EventId.
+    // Dampening counts the reports about one child, so the result for a child is the same with or without the other children.
+    let Reports = BehaviourReport
+        | where ingestion_time() > ago(lookback)
+        | where ChildId in~ (children | project ChildId)
+        | extend IngestedAt = ingestion_time()
+        | summarize arg_min(IngestedAt, *) by EventId;
+    // The household, city, region, and time zone of every child in the reports, and of every reporting sibling.
+    let PlaceChildren = union (Reports | project ChildId), (Reports | where isnotempty(ReporterChildId) | project ChildId = ReporterChildId);
+    let Places = materialize(ChildPlaces(PlaceChildren));
+    let TrustWeights = TrustWeights();
+    let Checked = Reports
+        | join kind=leftouter (Places) on ChildId
+        | join kind=leftouter (Places | project ReporterChildId = ChildId, ReporterHouseholdId = HouseholdId) on ReporterChildId
+        | join kind=leftouter (TrustWeights) on ReporterType
+        | extend RejectReason = case(
+            isempty(HouseholdId), "UnknownChild",
+            isnull(TrustWeight), "UnknownReporterType",
+            EventType !in ("goodDeedReported", "naughtyDeedReported"), "UnknownEventType",
+            isnull(Severity) or Severity < 1 or Severity > 5, "InvalidSeverity",
+            ReporterType == "sibling" and (isempty(ReporterHouseholdId) or ReporterHouseholdId != HouseholdId), "SiblingNotInHousehold",
+            "")
+        | extend Accepted = isempty(RejectReason)
+        // The day for spam dampening is the date in the time zone of the child's region.
+        | extend LocalDate = iff(isempty(TimeZone), datetime(null), startofday(datetime_utc_to_local(Reported, TimeZone)));
+    // n is the position of an accepted report among the reporter's accepted reports about the child on that local day.
+    let Numbered = Checked
+        | where Accepted
+        | sort by ReporterId asc, ChildId asc, LocalDate asc, Reported asc, EventId asc
+        | extend ReportNumberToday = row_number(1, prev(ReporterId) != ReporterId or prev(ChildId) != ChildId or prev(LocalDate) != LocalDate);
+    union Numbered, (Checked | where not(Accepted))
+    | extend DampeningFactor = case(not(Accepted), decimal(0), ReportNumberToday <= 3, decimal(1), todecimal(pow(0.5, ReportNumberToday - 3)))
+    | extend BasePoints = todecimal(pow(2, Severity - 1))
+    | extend Direction = iff(EventType == "goodDeedReported", decimal(1), decimal(-1))
+    // Decimal arithmetic, rounded half away from zero to two decimal places. round() returns a real, so todecimal() makes it a decimal again.
+    | extend ScoreChange = iff(Accepted, todecimal(round(Direction * BasePoints * TrustWeight * DampeningFactor, 2)), decimal(0))
+    | project EventId, EventType, Reported, IngestedAt, CountryCode, ChildId, HouseholdId, CityId, RegionCode, LocalDate,
+        ReporterType, ReporterId, ReporterChildId, ReporterHouseholdId, BehaviourCode, BehaviourDescription, Severity, Scenario,
+        Accepted, RejectReason, TrustWeight, ReportNumberToday, DampeningFactor, ScoreChange
+}
+.create-or-alter function with (folder = "Rules", docstring = "The live score of the given children after each accepted report since the last nightly fold", skipvalidation = "true") LiveScoreStepsFor(children:(ChildId:string), lookback:timespan=time(2.00:00:00)) {
+    let Folds = ScoreFold | summarize FoldedThrough = max(FoldedThroughIngestedAt) by CountryCode;
+    let Applied = ScoredReportsFor(children, lookback)
+        | where Accepted
+        | join kind=leftouter (Folds) on CountryCode
+        | where isnull(FoldedThrough) or IngestedAt > FoldedThrough;
+    let Bands = external_table("ScoreBand") | project MinScore, MaxScore, ListPlacement, Outcome, CoalLumps;
+    Applied
+    | join kind=inner (
+        // Read only the base scores of these children, not the whole CurrentNiceScore table.
+        external_table("CurrentNiceScore")
+        | where ChildId in~ (children | project ChildId)
+        | project ChildId = tolower(ChildId), StartingScore, BaseScore = CurrentScore, BaseListPlacement = ListPlacement,
+            WasOnTheBubble = IsOnTheBubble
+        ) on ChildId
+    | sort by ChildId asc, Reported asc, EventId asc
+    // The running score is a real inside scan, rounded to cents after each step, and a decimal again afterwards.
+    // With decimal state, every step returned 0. Each ScoreChange is already rounded to cents, so the result is exact.
+    | extend BaseScoreReal = todouble(BaseScore), ScoreChangeReal = todouble(ScoreChange)
+    | scan declare (RunningScore:real = real(null), ScanChildId:string = "") with
+    (
+        step s: true =>
+            RunningScore = max_of(0.0, min_of(100.0, round(iff(ChildId == s.ScanChildId, s.RunningScore, BaseScoreReal) + ScoreChangeReal, 2))),
+            ScanChildId = ChildId;
+    )
+    | extend LiveScore = todecimal(RunningScore)
+    | extend BandKey = 1
+    | join kind=inner (Bands | extend BandKey = 1) on BandKey
+    | where LiveScore between (MinScore .. MaxScore)
+    | sort by ChildId asc, Reported asc, EventId asc
+    | extend IsFirstStep = prev(ChildId) != ChildId
+    | extend ScoreBefore = iff(IsFirstStep, BaseScore, prev(LiveScore)),
+        ListPlacementBefore = iff(IsFirstStep, BaseListPlacement, prev(ListPlacement))
+    | project ChildId, CountryCode, EventId, Reported, IngestedAt, ReporterType, ReporterId, BehaviourCode, Severity, ScoreChange,
+        StartingScore, ScoreBefore, LiveScore, ListPlacementBefore, ListPlacement, Outcome, CoalLumps,
+        IsOnTheBubble = LiveScore between (decimal(45) .. decimal(55)), WasOnTheBubble
+}
+.create-or-alter function with (folder = "Rules", docstring = "The live Nice Score of each of the given children with reports since the last nightly fold", skipvalidation = "true") LiveNiceScoreFor(children:(ChildId:string), lookback:timespan=time(2.00:00:00)) {
+    LiveScoreStepsFor(children, lookback)
+    | summarize arg_max(Reported, *), ReportsApplied = count(), LastIngestedAt = max(IngestedAt) by ChildId
+    | project ChildId, CountryCode, StartingScore, CurrentScore = LiveScore, ScoreDeltaYearToDate = LiveScore - StartingScore,
+        ListPlacement, ProjectedOutcome = Outcome, CoalLumps, IsOnTheBubble, ScoreAsOf = Reported, ReportsApplied,
+        LastIngestedAt, WasOnTheBubble
+}
+.create-or-alter function with (folder = "Rules", docstring = "Each change of the live list placement of the given children since the last nightly fold", skipvalidation = "true") ListChangesFor(children:(ChildId:string), lookback:timespan=time(2.00:00:00)) {
+    LiveScoreStepsFor(children, lookback)
+    | where ListPlacement != ListPlacementBefore
+    | project ChangedAt = Reported, IngestedAt, ChildId, CountryCode, ListPlacementBefore, ListPlacement, ScoreBefore,
+        LiveScore, EventId, ReporterType, BehaviourCode, WasOnTheBubble
+}
+.create-or-alter function with (folder = "Rules", docstring = "The children whose reports could move their score across 50.00, the line between the Naughty and Nice lists. Every child in ListChanges() is one of them.", skipvalidation = "true") ListChangeCandidates(lookback:timespan=time(2.00:00:00)) {
+    // The largest change that the reports could make, before validation, dampening, and the nightly fold, so the
+    // set never leaves out a child who changes lists. Each report adds 0.01 more for rounding to cents.
+    // Scoring only these children is much cheaper than scoring all of them.
+    let MaxSwings = BehaviourReport
+        | where ingestion_time() > ago(lookback)
+        | summarize take_any(ChildId, ReporterType, Severity) by EventId
+        | join kind=inner (TrustWeights()) on ReporterType
+        | summarize MaxSwing = sum(todouble(TrustWeight) * pow(2, max_of(Severity, 1) - 1) + 0.01) by ChildId;
+    let Reported = MaxSwings | project ChildId;
+    MaxSwings
+    | join kind=inner (
+        external_table("CurrentNiceScore")
+        | where ChildId in~ (Reported)
+        | project ChildId = tolower(ChildId), BaseScore = todouble(CurrentScore)
+        ) on ChildId
+    | where abs(BaseScore - 50.0) <= MaxSwing
+    | project ChildId
+}
+.create-or-alter function with (folder = "Rules", docstring = "The featured children of the story, with their fixed ChildIds for every seed and country", skipvalidation = "true") FeaturedChildren() {
+    datatable(Position:int, ChildId:string, Child:string)
+    [
+        1, "00000000-0000-4000-8000-000000000001", "Little Timmy",
+        2, "00000000-0000-4000-8000-000000000002", "Tilly",
+        3, "00000000-0000-4000-8000-000000000003", "Hamish",
+        4, "00000000-0000-4000-8000-000000000004", "Jacko",
+        5, "00000000-0000-4000-8000-000000000005", "Kirra"
+    ]
+}
+.create-or-alter function with (folder = "Rules", docstring = "The name to show for each of the given children. Reads only the rows of those children from the Child shortcut.", skipvalidation = "true") ChildNames(children:(ChildId:string)) {
+    external_table("Child")
+    | where ChildId in~ (children | project ChildId)
+    | project ChildId = tolower(ChildId), Name = coalesce(PreferredName, FirstName)
+}

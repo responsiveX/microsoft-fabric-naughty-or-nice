@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NorthPole.Hotline.Data.Abstractions/NorthPole.Hotline.Data.Abstractions.csproj" />
+    <Project Path="src/NorthPole.Hotline.Data.Azure.Blobs/NorthPole.Hotline.Data.Azure.Blobs.csproj" />
+    <Project Path="src/NorthPole.Hotline.Data.Sql/NorthPole.Hotline.Data.Sql.csproj" />
+    <Project Path="src/NorthPole.Hotline.Messaging.Abstractions/NorthPole.Hotline.Messaging.Abstractions.csproj" />
+    <Project Path="src/NorthPole.Hotline.Messaging.Azure.EventHubs/NorthPole.Hotline.Messaging.Azure.EventHubs.csproj" />
+    <Project Path="src/NorthPole.Hotline.Web.Api/NorthPole.Hotline.Web.Api.csproj" />
+    <Project Path="src/NorthPole.Hotline/NorthPole.Hotline.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/NorthPole.Hotline.Testing.Integration.MsTest/NorthPole.Hotline.Testing.Integration.MsTest.csproj" />
+    <Project Path="test/NorthPole.Hotline.Testing.Unit.MsTest/NorthPole.Hotline.Testing.Unit.MsTest.csproj" />
+  </Folder>
+</Solution>

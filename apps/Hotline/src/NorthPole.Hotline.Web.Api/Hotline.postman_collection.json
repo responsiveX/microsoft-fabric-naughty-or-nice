@@ -1,0 +1,231 @@
+{
+  "info": {
+    "name": "North Pole Hotline",
+    "description": "Requests for the North Pole Hotline and WRAP, the Workshop API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost:7243", "type": "string" },
+    { "key": "countryCode", "value": "AU", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/healthz",
+          "host": ["{{baseUrl}}"],
+          "path": ["healthz"]
+        },
+        "description": "The App Service health check."
+      }
+    },
+    {
+      "name": "Status",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "status"]
+        },
+        "description": "The child pool, the publisher counts, the running scenarios, the background settings and the Workshop API records."
+      }
+    },
+    {
+      "name": "Scenarios",
+      "item": [
+        {
+          "name": "Start the sibling spree",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/siblingSpree",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "scenarios", "siblingSpree"]
+            }
+          }
+        },
+        {
+          "name": "Stop the sibling spree",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/siblingSpree",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "scenarios", "siblingSpree"]
+            }
+          }
+        },
+        {
+          "name": "Start the bubble flip",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/bubbleFlip",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "scenarios", "bubbleFlip"]
+            }
+          }
+        },
+        {
+          "name": "Stop the bubble flip",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/scenarios/bubbleFlip",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "scenarios", "bubbleFlip"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Background reports",
+      "item": [
+        {
+          "name": "Get the background settings",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/background",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "background"]
+            }
+          }
+        },
+        {
+          "name": "Start the background reports",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/background/start",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "background", "start"]
+            }
+          }
+        },
+        {
+          "name": "Stop the background reports",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/background/stop",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "background", "stop"]
+            }
+          }
+        },
+        {
+          "name": "Change the background rate",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"minDelayMilliseconds\": 150,\n  \"maxDelayMilliseconds\": 500\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/background/rate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "background", "rate"]
+            },
+            "description": "The delay between two background reports. 150 to 500 ms is about 3 reports a second."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Child pool",
+      "item": [
+        {
+          "name": "Reload the child pool",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/pool/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pool", "refresh"]
+            },
+            "description": "Loads the child pool again from the registry database. 503 when the registry can't be read; the app keeps the current pool."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workshop API (WRAP)",
+      "item": [
+        {
+          "name": "First page",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/production?countryCode={{countryCode}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "production"],
+              "query": [{ "key": "countryCode", "value": "{{countryCode}}" }]
+            }
+          }
+        },
+        {
+          "name": "Second page",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/production?countryCode={{countryCode}}&page=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "production"],
+              "query": [
+                { "key": "countryCode", "value": "{{countryCode}}" },
+                { "key": "page", "value": "2" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Country with no records (200, no pages)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/production?countryCode=NZ",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "production"],
+              "query": [{ "key": "countryCode", "value": "NZ" }]
+            }
+          }
+        },
+        {
+          "name": "Page past the last page (200, no records)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/production?countryCode={{countryCode}}&page=999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "production"],
+              "query": [
+                { "key": "countryCode", "value": "{{countryCode}}" },
+                { "key": "page", "value": "999" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "No country (400)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/production",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "production"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

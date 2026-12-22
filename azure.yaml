@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+# Azure Developer CLI project. azd up deploys infra/main.bicep with infra/main.bicepparam into the resource group in
+# AZURE_RESOURCE_GROUP, then publishes the North Pole Hotline web app to the App Service web app that the template
+# creates.
+name: microsoft-fabric-naughty-or-nice
+infra:
+  provider: bicep
+  path: infra
+  module: main
+services:
+  hotline:
+    project: apps/Hotline/src/NorthPole.Hotline.Web.Api
+    language: dotnet
+    host: appservice
