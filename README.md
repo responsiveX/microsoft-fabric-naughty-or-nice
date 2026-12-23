@@ -28,6 +28,7 @@ It holds the Azure side of the demo: the infrastructure, the data generator and 
 | [infra/](infra/) | The Bicep template that deploys the Azure sources, and the SQL script that grants access to them. See [infra/README.md](infra/README.md). |
 | [data/](data/) | The Python generator that creates the demo data, and the loader that loads it into Azure and Fabric. See [data/README.md](data/README.md). |
 | [apps/Hotline/](apps/Hotline/) | The North Pole Hotline, an ASP.NET Core web app. It sends behaviour reports to Event Hubs and serves the Workshop API. |
+| [dataflows/](dataflows/) | The Power Query M queries of the Dataflow Gen2 that loads the supplier spreadsheets, one `.pq` file for each query. See [Import the Dataflow Queries](#import-the-dataflow-queries). |
 | [notebooks/](notebooks/) | The PySpark notebooks of the Fabric workspace, to import into your own workspace. See [Import the Notebooks](#import-the-notebooks). |
 | [warehouse/](warehouse/) | `create_gold_warehouse_objects.sql`, which creates the tables, stored procedures and views of the gold warehouse. See [Create the Gold Warehouse Objects](#create-the-gold-warehouse-objects). |
 | [kql/](kql/) | `HotlineKqlDatabase.kql`, which creates the tables and functions of the Hotline's KQL database. See [Create the KQL Database Objects](#create-the-kql-database-objects). |
@@ -134,6 +135,34 @@ azd up
 azd keeps the environment in the `.azure` folder, which `.gitignore` excludes. After a change to the web app only, run `azd deploy` to publish the app without a new deployment of the template.
 
 `azd up` deploys the same template as the `az deployment group create` command in [infra/README.md](infra/README.md#deploy). A deployment replaces every app setting, so it also clears the `WorkshopApi__OutageMessage` setting of the Chapter 9 outage.
+
+## Import the Dataflow Queries
+
+The files in [dataflows/Dataflow_ExcelCoalChute/](dataflows/Dataflow_ExcelCoalChute/) are the queries of `Dataflow_ExcelCoalChute`, the Dataflow Gen2 that combines the three suppliers' coal spreadsheets into one bronze table. They go with the [Day 6 post](https://www.responsivex.com/insights/data-analytics/fabric-dataflow-gen2-excel-spreadsheets), Taming Messy Spreadsheets: Combine Excel Files with Different Columns in Dataflow Gen2, which explains each query. Use them when you get to step 4 of that post, not during the setup.
+
+| File | What it does |
+| --- | --- |
+| `WorkspaceId.pq` | Reads the ID of your workspace from the variable library |
+| `BronzeLakehouseId.pq` | Reads the ID of `BronzeLakehouse` from the variable library |
+| `CoalColumnMap.pq` | The column map: each bronze column, and its name in each supplier's spreadsheet |
+| `CoalIgnoredColumns.pq` | The spreadsheet columns to drop, such as `Notes` |
+| `fnReadCoalSheet.pq` | A function that reads one spreadsheet, renames its columns with the map, and stops the refresh on a column it doesn't know or a column that's missing |
+| `CoalChute.pq` | Reads every spreadsheet in the Inbox, adds the country, supplier, file name, unit and load time, and combines them |
+
+Before you start, finish steps 1 to 3 of the Day 6 post. The queries need:
+
+- The variables `WorkspaceId` and `BronzeLakehouseId` in `VariableLibrary_EnvironmentConfig`. If your variable library has another name, change it in `WorkspaceId.pq` and `BronzeLakehouseId.pq`.
+- The spreadsheets in the `CoalChute/Inbox` folder of `BronzeLakehouse`, in a folder for each country, such as `CoalChute/Inbox/AU/SootHappens_2026-11-27.xlsx`. The sample spreadsheets are in [data/samples/coal-chute/](data/samples/coal-chute/), and the loader's `coal` command uploads them (see [data/README.md](data/README.md)).
+
+Then build the dataflow:
+
+1. In your workspace, create a Dataflow Gen2 named `Dataflow_ExcelCoalChute`.
+2. Add the queries in the order of the table above. For each file, add a blank query, open the **Advanced editor**, replace its text with the content of the file, and select **OK**. Then rename the query to the file name without `.pq`. The queries call each other by name, so the names must match exactly.
+3. When the editor asks how to connect to the Inbox, sign in with your organizational account.
+4. Give `CoalChute` a data destination, as step 8 of the Day 6 post describes: `BronzeLakehouse`, table `dbo.CoalChute`, with **Navigate using full hierarchy** turned on, **Use automatic settings** turned off, and **Append** as the update method. The other queries have no destination.
+5. Save and run the dataflow.
+
+The column names in `CoalColumnMap.pq` match the sample spreadsheets. If a supplier adds a column, the refresh stops with a message that names it: add the column to `CoalColumnMap.pq`, or to `CoalIgnoredColumns.pq` to drop it.
 
 ## Import the Notebooks
 

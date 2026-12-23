@@ -73,12 +73,12 @@ The initial load is large: 5.85 million children in SQL and about 5.55 million d
 | App identity | Event hub | Azure Event Hubs Data Sender |
 | App identity | SQL database | `db_datareader` (from the grant script) |
 | Fabric workspace identity | `coal-chute` container | Storage Blob Data Contributor (the Copy activity deletes each file after it copies it) |
-| Fabric workspace identity | `behaviour-reports` event hub | Azure Event Hubs Data Receiver |
+| Fabric workspace identity | Fabric consumer group | Azure Event Hubs Data Receiver |
 | Fabric workspace identity | SQL database | `db_datareader` (from the grant script) |
 
 Fabric mirroring for Cosmos DB connects with a read-write account key, or with a Microsoft Entra identity that has the Fabric Mirroring Reader role (`readMetadata` and `readAnalytics`). That identity can be the Fabric workspace identity, which post 4 recommends for production, or an Entra user. The template gives the Entra admin that role, but not the workspace identity. To give it, or a built-in Cosmos DB data role, to another user or group, run [Grant-CosmosDbAccess.ps1](Grant-CosmosDbAccess.ps1). Run it with `-WhatIf` first to see what it would grant.
 
-The Event Hubs namespace has local (key) authentication turned off. The Eventstream source connects with the Fabric workspace identity, on its **Extended features** tab.
+The `fabric-eventstream` shared access policy on the event hub has Listen rights only. Use it if the Eventstream source connects with a shared access key.
 
 ## Outputs
 
@@ -89,7 +89,7 @@ The Event Hubs namespace has local (key) authentication turned off. The Eventstr
 | `storageBlobEndpoint`, `coalChuteContainerName` | Coal Chute Blob Storage connection (pipeline Copy activity) |
 | `workshopApiBaseUrl` | Workshop API REST connection (the Hotline web app's `/api` URL) |
 | `hotlineAppName`, `hotlineDefaultHostName` | Deploying the Hotline sender and calling its scenario endpoints |
-| `eventHubNamespaceFqdn`, `eventHubName`, `fabricConsumerGroupName` | Eventstream source |
+| `eventHubNamespaceFqdn`, `eventHubName`, `fabricConsumerGroupName`, `fabricEventHubAuthorizationRuleName` | Eventstream source |
 | `appIdentityName`, `appIdentityPrincipalId` | [grant_sql_access.sql](grant_sql_access.sql) |
 
 To read them from the latest deployment of the template:

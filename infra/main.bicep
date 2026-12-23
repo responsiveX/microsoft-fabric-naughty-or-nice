@@ -82,6 +82,9 @@ param eventHubNamespaceName string
 param eventHubName string = 'behaviour-reports'
 param fabricConsumerGroupName string = 'MicrosoftFabric'
 
+@description('Listen-only shared access policy for the Fabric Eventstream source.')
+param fabricEventHubAuthorizationRuleName string = 'fabric-eventstream'
+
 // North Pole Hotline sender (ASP.NET Core web app on an App Service plan). It also serves WRAP, the Workshop API.
 
 @description('Deploys the Hotline web app, which also serves the Workshop API, and its App Service plan.')
@@ -431,8 +434,7 @@ resource eventHubNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {
   properties: {
     minimumTlsVersion: '1.2'
     isAutoInflateEnabled: false
-    // Every sender and reader signs in with Entra ID, so the namespace accepts no keys.
-    disableLocalAuth: true
+    disableLocalAuth: false
   }
 }
 
@@ -448,6 +450,15 @@ resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' = {
 resource fabricConsumerGroup 'Microsoft.EventHub/namespaces/eventhubs/consumergroups@2024-01-01' = {
   parent: eventHub
   name: fabricConsumerGroupName
+}
+
+// Listen-only key for the Eventstream source, if it connects with a shared access key.
+resource fabricEventHubAuthorizationRule 'Microsoft.EventHub/namespaces/eventhubs/authorizationRules@2024-01-01' = {
+  parent: eventHub
+  name: fabricEventHubAuthorizationRuleName
+  properties: {
+    rights: ['Listen']
+  }
 }
 
 // Admins can send test reports.
@@ -472,10 +483,10 @@ resource eventHubSenderForAppIdentity 'Microsoft.Authorization/roleAssignments@2
   }
 }
 
-// The Eventstream reads the event hub as the Fabric workspace identity.
+// Eventstream reads from the Fabric consumer group.
 resource eventHubReceiverForFabricWorkspace 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(eventHub.id, fabricWorkspacePrincipalId, roles.eventHubsDataReceiver)
-  scope: eventHub
+  name: guid(fabricConsumerGroup.id, fabricWorkspacePrincipalId, roles.eventHubsDataReceiver)
+  scope: fabricConsumerGroup
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.eventHubsDataReceiver)
     principalId: fabricWorkspacePrincipalId
@@ -622,6 +633,7 @@ output workshopDataContainerName string = workshopDataContainer.name
 output eventHubNamespaceFqdn string = eventHubNamespaceFqdn
 output eventHubName string = eventHub.name
 output fabricConsumerGroupName string = fabricConsumerGroup.name
+output fabricEventHubAuthorizationRuleName string = fabricEventHubAuthorizationRule.name
 
 output hotlineAppName string = deployHotlineApp ? hotlineApp.name : ''
 output hotlineDefaultHostName string = deployHotlineApp ? hotlineApp!.properties.defaultHostName : ''
