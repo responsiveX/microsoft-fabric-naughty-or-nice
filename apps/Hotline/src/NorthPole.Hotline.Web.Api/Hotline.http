@@ -1,0 +1,54 @@
+# Requests for the North Pole Hotline.
+
+@baseUrl = https://localhost:7243
+
+### Health check
+GET {{baseUrl}}/healthz
+
+### Status
+GET {{baseUrl}}/api/status
+
+### Start the sibling spree
+POST {{baseUrl}}/api/scenarios/siblingSpree
+
+### Stop the sibling spree
+DELETE {{baseUrl}}/api/scenarios/siblingSpree
+
+### Start the bubble flip
+POST {{baseUrl}}/api/scenarios/bubbleFlip
+
+### Background report settings
+GET {{baseUrl}}/api/background
+
+### Start the background reports
+POST {{baseUrl}}/api/background/start
+
+### Stop the background reports
+POST {{baseUrl}}/api/background/stop
+
+### Change the delay between background reports (about 3 a second)
+PUT {{baseUrl}}/api/background/rate
+Content-Type: application/json
+
+{
+  "minDelayMilliseconds": 150,
+  "maxDelayMilliseconds": 500
+}
+
+### Reload the child pool
+POST {{baseUrl}}/api/pool/refresh
+
+### WRAP, the Workshop API: first page
+GET {{baseUrl}}/api/production?countryCode=AU
+
+### Workshop API: second page
+GET {{baseUrl}}/api/production?countryCode=AU&page=2
+
+### Workshop API: a country with no records (200, no pages)
+GET {{baseUrl}}/api/production?countryCode=NZ
+
+### Workshop API: a page past the last page (200, no records)
+GET {{baseUrl}}/api/production?countryCode=AU&page=999
+
+### Workshop API: no country (400)
+GET {{baseUrl}}/api/production

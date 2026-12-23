@@ -1,0 +1,5 @@
+# The loader tests' packages, on top of the loader's. Install into the same venv:
+#   .venv/Scripts/python -m pip install -r requirements-test.txt
+-r requirements-loader.txt
+pytest==9.2.0
+tzdata==2026.6     # Lets pyarrow read UTC timestamps back on Windows, in the lakehouse tests.

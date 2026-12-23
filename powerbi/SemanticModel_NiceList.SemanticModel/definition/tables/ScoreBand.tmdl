@@ -1,0 +1,50 @@
+/// The Nice Score bands: list placement, outcome, gift tier, and coal lumps.
+table ScoreBand
+
+	column MinScore
+		dataType: decimal
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: MinScore
+
+	column MaxScore
+		dataType: decimal
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: MaxScore
+
+	column ListPlacement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ListPlacement
+
+	column Outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Outcome
+		sortByColumn: SortOrder
+
+	column GiftTier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: GiftTier
+		sortByColumn: SortOrder
+
+	column CoalLumps
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: CoalLumps
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition ScoreBand = entity
+		mode: directLake
+		source
+			entityName: ScoreBand
+			schemaName: dbo
+			expressionSource: DatabaseQuery

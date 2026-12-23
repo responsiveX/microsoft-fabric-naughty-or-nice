@@ -1,0 +1,39 @@
+/// The gift age ranges.
+table AgeRange
+
+	column AgeRange
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeRange
+		sortByColumn: SortOrder
+
+	column MinAge
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: MinAge
+
+	column MaxAge
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: MaxAge
+
+	column Label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition AgeRange = entity
+		mode: directLake
+		source
+			entityName: AgeRange
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,154 @@
+# Configuration for the Naughty or Nice demo data generator.
+# See data/GenerateDemoData.md for what each setting means.
+# Command-line arguments override these values (see data/README.md).
+
+generation:
+  seed: 20261224                  # Master seed. All randomness derives from this.
+  countryCode: AU                 # ISO 3166-1 alpha-2. Value of the Fabric pipeline "CountryCode" parameter.
+  scoringYear: 2026               # The current Christmas.
+  snapshotDate: 2026-12-01        # "Today" in the data. Ages, current scores, and inventory are as of this date.
+  christmasEve: 2026-12-24        # Delivery date used for supply versus demand.
+  outputDirectory: data/output    # Root for all generated files, relative to the repository root. Not committed to git.
+  csvPartRowLimit: 1000000        # Max rows per CSV part file for large tables.
+  weekEndingDay: Friday           # Day of the week that coal spreadsheets end on.
+
+children:
+  totalChildren: 5850000          # Children aged 0-17 in Australia. Confirmed.
+  minAge: 0
+  maxAge: 17
+  maleRate: 0.513                 # Remainder female.
+  onlyChildRate: 0.23             # Share of children with no siblings.
+  familySizeWeights:              # Share of multi-child families by number of children.
+    2: 0.58
+    3: 0.29
+    4: 0.09
+    5: 0.03
+    6: 0.01
+  twinRate: 0.025                 # Chance that a sibling added to a family is a twin of an existing sibling.
+  siblingAgeGapWeights:           # Age gap (years) to an existing sibling for non-twin siblings. "a-b" = uniform range.
+    "1": 0.15
+    "2": 0.30
+    "3": 0.25
+    "4": 0.13
+    "5-7": 0.12
+    "8-12": 0.025
+  maxFamilyAgeSpan: 14
+  identicalTwinRate: 0.30         # Share of twins with the same gender.
+  blendedFamilyRate: 0.06         # Share of multi-child families where one child has a different surname.
+  casualNameRate: 0.03            # Share of children with a casual PreferredName ("Little Timmy").
+  littleFormMaxAge: 8             # Ages 0-8 use the "Little" form, older children the Australian diminutive.
+  cityWeightJitter: 0.15          # +/- random variation applied to each city's weight.
+  regionShareJitter: 0.0          # Keep 0 so region totals match the ABS shares exactly.
+  unitAddressRate: 0.03           # Share of addresses in unit form, for example "4/27".
+  maxStreetNumber: 250
+  ageWeights:                     # Relative number of children at each age (on snapshotDate).
+    0: 0.93
+    1: 0.95
+    2: 0.97
+    3: 0.98
+    4: 0.99
+    5: 1.00
+    6: 1.00
+    7: 1.01
+    8: 1.02
+    9: 1.02
+    10: 1.03
+    11: 1.03
+    12: 1.03
+    13: 1.02
+    14: 1.02
+    15: 1.01
+    16: 1.00
+    17: 0.99
+
+scores:
+  coalRate: 0.06                  # Share of children on the Naughty list in the current snapshot.
+  bubbleRate: 0.10                # Share of children On the Bubble in the current snapshot.
+  bubbleMin: 45.00
+  bubbleMax: 55.00
+  newbornStartingScore: 100.00
+  meanReversion: 0.35             # Pull toward the age-typical score each year.
+  traitWeight: 6.0                # Strength of each child's persistent temperament.
+  ageExpectationShift: 1.0        # Weight of the change in typical score from last year's age to this year's.
+                                  # Without it (0), toddlers carry their high baby scores and the terrible twos don't show.
+  historyCoalRateRange: [0.05, 0.07]
+  historyBubbleRateRange: [0.09, 0.11]
+  maxHistoryYears: null           # null = every scored Christmas. Set a number to cap the length of each child's yearlyOutcomes array.
+  santaNoteRate: 0.35             # Share of history records that include one of Santa's notes.
+  noteTranscriptionErrorRate: 0.10
+  babyNoteMaxAge: 1               # History records at this age or younger use the baby note templates.
+  ageBehaviour:                   # Age at Christmas: [typical score, variability (std dev)]
+    0: [96, 2]
+    1: [92, 4]
+    2: [74, 10]
+    3: [72, 11]
+    4: [78, 9]
+    5: [81, 8]
+    6: [83, 8]
+    7: [85, 7]
+    8: [85, 7]
+    9: [84, 7]
+    10: [83, 8]
+    11: [81, 8]
+    12: [78, 9]
+    13: [72, 11]
+    14: [69, 12]
+    15: [68, 12]
+    16: [71, 11]
+    17: [75, 10]
+
+coal:
+  lumpsPerScuttle: 20             # Matches "The Full Scuttle" = 20 lumps.
+  lumpsPerTonne: 400
+  weeksOfSpreadsheets: 6          # Weekly files per supplier, ending at the last Friday on or before snapshotDate.
+  normalCoverage: [1.15, 1.50]    # Supply / demand at Christmas Eve for normal regions.
+  shortageRegion: QLD
+  shortageCoverage: [0.55, 0.70]
+  shortageDepot: LS-QLD-ROK       # The depot that carries most of the shortfall.
+  shortageDepotWeight: 0.2
+  depotWeightRange: [0.5, 2.0]
+  onHandShareOfSupply: [0.55, 0.75]
+  weeklyProductionJitter: 0.10
+  overproductionRegion: TAS
+  overproductionCoverage: [4.0, 6.0]
+  includeIncidentFile: true       # Generates the Chapter 9 "brand-new column" spreadsheet.
+  # Depot assignment. Remove this list to let the generator create a random assignment that follows the same rules.
+  depots:
+    - { depotCode: LS-NSW-NCL, supplier: Lumps & Sons Coal Co., city: Newcastle, region: NSW }
+    - { depotCode: LS-NSW-WOL, supplier: Lumps & Sons Coal Co., city: Wollongong, region: NSW }
+    - { depotCode: SH-NSW-SYD, supplier: Soot Happens Pty Ltd, city: Sydney, region: NSW }
+    - { depotCode: SC-NSW-WGA, supplier: Scuttlebutt Carbon Supply, city: Wagga Wagga, region: NSW }
+    - { depotCode: SH-VIC-MEL, supplier: Soot Happens Pty Ltd, city: Melbourne, region: VIC }
+    - { depotCode: SC-VIC-TRA, supplier: Scuttlebutt Carbon Supply, city: Traralgon, region: VIC }
+    - { depotCode: LS-QLD-ROK, supplier: Lumps & Sons Coal Co., city: Rockhampton, region: QLD }
+    - { depotCode: SC-QLD-MKY, supplier: Scuttlebutt Carbon Supply, city: Mackay, region: QLD }
+    - { depotCode: LS-WA-PER, supplier: Lumps & Sons Coal Co., city: Perth, region: WA }
+    - { depotCode: SH-WA-BUN, supplier: Soot Happens Pty Ltd, city: Bunbury, region: WA }
+    - { depotCode: LS-SA-ADL, supplier: Lumps & Sons Coal Co., city: Adelaide, region: SA }
+    - { depotCode: SH-SA-PAG, supplier: Soot Happens Pty Ltd, city: Port Augusta, region: SA }
+    - { depotCode: SH-TAS-HBA, supplier: Soot Happens Pty Ltd, city: Hobart, region: TAS }
+    - { depotCode: SC-TAS-LST, supplier: Scuttlebutt Carbon Supply, city: Launceston, region: TAS }
+    - { depotCode: SC-ACT-BEL, supplier: Scuttlebutt Carbon Supply, city: Belconnen, region: ACT }
+    - { depotCode: LS-NT-DRW, supplier: Lumps & Sons Coal Co., city: Darwin, region: NT }
+
+workshop:
+  workbenchesPerCell: [3, 6]      # Workbenches per gift tier x age range.
+  reportDays: 14                  # Daily reports per workbench, ending on snapshotDate.
+  apiPageSize: 100
+  onHandShareOfSupply: [0.70, 0.85]
+  dailyProductionJitter: 0.10
+  giftsPerElfPerDay:
+    Sleigh-Grade: 20
+    Big Bow: 45
+    Under the Tree: 90
+    Stocking Stuffer: 250
+  coverage:                       # Supply / demand at Christmas Eve per tier and age range.
+    Sleigh-Grade:     { "0-2": 1.08, "3-5": 1.05, "6-8": 0.72, "9-12": 0.97, "13-15": 1.10, "16-17": 1.25 }
+    Big Bow:          { "0-2": 1.12, "3-5": 1.03, "6-8": 1.06, "9-12": 1.02, "13-15": 0.86, "16-17": 1.10 }
+    Under the Tree:   { "0-2": 1.04, "3-5": 1.15, "6-8": 1.08, "9-12": 1.05, "13-15": 1.03, "16-17": 1.45 }
+    Stocking Stuffer: { "0-2": 1.10, "3-5": 1.70, "6-8": 1.06, "9-12": 1.12, "13-15": 1.00, "16-17": 1.08 }
+  messiness:                      # Rates for each quantity field, except duplicateReportRate (for each report).
+    quantityAsTextRate: 0.15      # "1200 gifts", "350 per day", "4 elves"
+    heapsRate: 0.005              # "heaps"
+    negativeValueRate: 0.003      # "-40"
+    duplicateReportRate: 0.02     # Same values, new ReportId, different ReportedBy

@@ -1,0 +1,136 @@
+/// Gift supply by Christmas Eve against the presents the Nice children have earned, for each gift tier and age range.
+table 'Gift Supply vs Demand'
+
+	/// Presents that the Nice children have earned.
+	measure 'Gift Demand' = SUM ( 'Gift Supply vs Demand'[DemandGifts] )
+		formatString: #,0
+
+	measure 'Gift Supply by Christmas Eve' = SUM ( 'Gift Supply vs Demand'[SupplyByChristmasEve] )
+		formatString: #,0
+
+	/// Supply by Christmas Eve divided by demand. Below 1 means the elves are behind.
+	measure 'Gift Coverage' = DIVIDE ( [Gift Supply by Christmas Eve], [Gift Demand] )
+		formatString: 0.00
+
+	/// Supply by Christmas Eve minus demand. Below 0 means presents are missing.
+	measure 'Production Gap' = SUM ( 'Gift Supply vs Demand'[ProductionGap] )
+		formatString: #,0;-#,0;0
+
+	/// Background colour of a coverage cell: red when behind, yellow when over-produced, green when on track.
+	measure 'Gift Coverage Color' = ```
+			VAR Coverage = [Gift Coverage]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Coverage ), BLANK (), Coverage < 1, "#A3283A", Coverage > 1.3, "#8A6A12", "#1F6F4A" )
+			```
+
+	/// Gift tier and age range combinations that are behind.
+	measure 'Cells Behind' = CALCULATE ( COUNTROWS ( 'Gift Supply vs Demand' ), 'Gift Supply vs Demand'[ProductionStatus] = "Behind" )
+		formatString: #,0
+
+	column CountryCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+	column GiftTier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: GiftTier
+		sortByColumn: GiftTierSortOrder
+
+	column GiftTierSortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: GiftTierSortOrder
+
+	column AgeRange
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeRange
+		sortByColumn: AgeRangeSortOrder
+
+	column AgeRangeLabel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeRangeLabel
+		sortByColumn: AgeRangeSortOrder
+
+	column AgeRangeSortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: AgeRangeSortOrder
+
+	column Workbenches
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Workbenches
+
+	column ElvesAssigned
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: ElvesAssigned
+
+	column DemandGifts
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: DemandGifts
+
+	column GiftsOnHand
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: GiftsOnHand
+
+	column ProductionRatePerDay
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: ProductionRatePerDay
+
+	column DaysToChristmasEve
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DaysToChristmasEve
+
+	column SupplyByChristmasEve
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: SupplyByChristmasEve
+
+	column CoverageRatio
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: CoverageRatio
+
+	column ProductionGap
+		dataType: int64
+		formatString: #,0;-#,0;0
+		summarizeBy: sum
+		sourceColumn: ProductionGap
+
+	column RequiredProductionRatePerDay
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: RequiredProductionRatePerDay
+
+	column ProductionStatus
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductionStatus
+
+	partition 'Gift Supply vs Demand' = entity
+		mode: directLake
+		source
+			entityName: vGiftSupplyVsDemand
+			schemaName: dbo
+			expressionSource: DatabaseQuery

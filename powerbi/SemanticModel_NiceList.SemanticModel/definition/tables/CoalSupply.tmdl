@@ -1,0 +1,82 @@
+/// Each depot's coal stock and daily production in lumps, by week.
+table CoalSupply
+
+	column CountryCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+	column RegionCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RegionCode
+
+	column RegionKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column RegionName
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RegionName
+
+	column Supplier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Supplier
+
+	column DepotCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DepotCode
+
+	column DepotName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DepotName
+
+	column City
+		dataType: string
+		summarizeBy: none
+		sourceColumn: City
+
+	column WeekEnding
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: WeekEnding
+
+	column OnHandLumps
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: OnHandLumps
+
+	column DailyProductionLumps
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: DailyProductionLumps
+
+	column SourceFileName
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: SourceFileName
+
+	column IngestedAtUtc
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: IngestedAtUtc
+
+	partition CoalSupply = entity
+		mode: directLake
+		source
+			entityName: CoalSupply
+			schemaName: dbo
+			expressionSource: DatabaseQuery

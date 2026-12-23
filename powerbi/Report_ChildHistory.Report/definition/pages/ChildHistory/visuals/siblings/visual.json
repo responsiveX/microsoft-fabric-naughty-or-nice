@@ -1,0 +1,193 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "siblings",
+  "position": {
+    "x": 648,
+    "y": 178,
+    "z": 0,
+    "width": 616,
+    "height": 250,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Region"
+                    }
+                  },
+                  "Property": "DeliveryOrder"
+                }
+              },
+              "queryRef": "Region.DeliveryOrder",
+              "nativeQueryRef": "DeliveryOrder",
+              "displayName": " "
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Sibling"
+                    }
+                  },
+                  "Property": "Sibling First Name"
+                }
+              },
+              "queryRef": "Sibling.Sibling First Name",
+              "nativeQueryRef": "Sibling First Name",
+              "displayName": "First name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Sibling"
+                    }
+                  },
+                  "Property": "Sibling Last Name"
+                }
+              },
+              "queryRef": "Sibling.Sibling Last Name",
+              "nativeQueryRef": "Sibling Last Name",
+              "displayName": "Last name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Sibling"
+                    }
+                  },
+                  "Property": "Sibling Age"
+                }
+              },
+              "queryRef": "Sibling.Sibling Age",
+              "nativeQueryRef": "Sibling Age",
+              "displayName": "Age"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Sibling"
+                    }
+                  },
+                  "Property": "Sibling Score"
+                }
+              },
+              "queryRef": "Sibling.Sibling Score",
+              "nativeQueryRef": "Sibling Score",
+              "displayName": "Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Sibling"
+                    }
+                  },
+                  "Property": "Sibling List"
+                }
+              },
+              "queryRef": "Sibling.Sibling List",
+              "nativeQueryRef": "Sibling List",
+              "displayName": "List"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Sibling"
+                    }
+                  },
+                  "Property": "Sibling Outcome"
+                }
+              },
+              "queryRef": "Sibling.Sibling Outcome",
+              "nativeQueryRef": "Sibling Outcome",
+              "displayName": "Outcome"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Region"
+                  }
+                },
+                "Property": "DeliveryOrder"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Region.DeliveryOrder"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Brothers and sisters, oldest first'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

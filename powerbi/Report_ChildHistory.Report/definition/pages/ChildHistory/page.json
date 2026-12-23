@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ChildHistory",
+  "displayName": "Child History",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "siblings",
+      "target": "childName",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siblings",
+      "target": "aboutChild",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siblings",
+      "target": "score",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siblings",
+      "target": "thisChristmas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siblings",
+      "target": "scoreOverTheYears",
+      "type": "NoFilter"
+    },
+    {
+      "source": "siblings",
+      "target": "greatScroll",
+      "type": "NoFilter"
+    }
+  ],
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "drillthroughChild",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NiceList"
+              }
+            },
+            "Property": "ChildId"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "childHistoryDrillthrough",
+    "type": "Drillthrough",
+    "referenceScope": "CrossReport",
+    "parameters": [
+      {
+        "name": "childId",
+        "boundFilter": "drillthroughChild",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NiceList"
+              }
+            },
+            "Property": "ChildId"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+RegionCode,RegionName,RegionType,TimeZone,UtcOffsetChristmasEve,DeliveryOrder,ChildShare
+NSW,New South Wales,State,Australia/Sydney,+11:00,1,0.312
+ACT,Australian Capital Territory,Territory,Australia/Sydney,+11:00,2,0.018
+TAS,Tasmania,State,Australia/Hobart,+11:00,3,0.020
+VIC,Victoria,State,Australia/Melbourne,+11:00,4,0.258
+SA,South Australia,State,Australia/Adelaide,+10:30,5,0.065
+QLD,Queensland,State,Australia/Brisbane,+10:00,6,0.206
+NT,Northern Territory,Territory,Australia/Darwin,+09:30,7,0.011
+WA,Western Australia,State,Australia/Perth,+08:00,8,0.110

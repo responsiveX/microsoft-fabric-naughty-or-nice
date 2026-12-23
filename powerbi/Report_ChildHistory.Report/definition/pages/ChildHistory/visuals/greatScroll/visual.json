@@ -1,0 +1,255 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "greatScroll",
+  "position": {
+    "x": 16,
+    "y": 440,
+    "z": 0,
+    "width": 1248,
+    "height": 272,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "YearlyOutcome"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "YearlyOutcome.Year",
+              "nativeQueryRef": "Year",
+              "displayName": "Year"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "YearlyOutcome"
+                        }
+                      },
+                      "Property": "AgeAtChristmas"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(YearlyOutcome.AgeAtChristmas)",
+              "nativeQueryRef": "Max of AgeAtChristmas",
+              "displayName": "Age"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "YearlyOutcome"
+                        }
+                      },
+                      "Property": "StartingScore"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(YearlyOutcome.StartingScore)",
+              "nativeQueryRef": "Max of StartingScore",
+              "displayName": "Starting score"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "YearlyOutcome"
+                        }
+                      },
+                      "Property": "FinalScore"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(YearlyOutcome.FinalScore)",
+              "nativeQueryRef": "Max of FinalScore",
+              "displayName": "Final score"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "YearlyOutcome"
+                        }
+                      },
+                      "Property": "ScoreDelta"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(YearlyOutcome.ScoreDelta)",
+              "nativeQueryRef": "Max of ScoreDelta",
+              "displayName": "Change"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "YearlyOutcome"
+                        }
+                      },
+                      "Property": "ListPlacement"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(YearlyOutcome.ListPlacement)",
+              "nativeQueryRef": "Max of ListPlacement",
+              "displayName": "List"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "YearlyOutcome"
+                        }
+                      },
+                      "Property": "Outcome"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(YearlyOutcome.Outcome)",
+              "nativeQueryRef": "Max of Outcome",
+              "displayName": "Outcome"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "YearlyOutcome"
+                        }
+                      },
+                      "Property": "CoalLumps"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(YearlyOutcome.CoalLumps)",
+              "nativeQueryRef": "Max of CoalLumps",
+              "displayName": "Coal lumps"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "YearlyOutcome"
+                    }
+                  },
+                  "Property": "Was On the Bubble"
+                }
+              },
+              "queryRef": "YearlyOutcome.Was On the Bubble",
+              "nativeQueryRef": "Was On the Bubble",
+              "displayName": "On the bubble"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "YearlyOutcome"
+                        }
+                      },
+                      "Property": "SantasNotes"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(YearlyOutcome.SantasNotes)",
+              "nativeQueryRef": "Max of SantasNotes",
+              "displayName": "Santa's notes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "YearlyOutcome"
+                  }
+                },
+                "Property": "Year"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The Great Scroll'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

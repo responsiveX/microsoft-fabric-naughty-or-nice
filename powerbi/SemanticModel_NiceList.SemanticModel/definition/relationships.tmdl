@@ -1,0 +1,45 @@
+relationship NiceList_RegionKey_Region
+	fromColumn: NiceList.RegionKey
+	toColumn: Region.RegionKey
+
+relationship CoalSupply_RegionKey_Region
+	fromColumn: CoalSupply.RegionKey
+	toColumn: Region.RegionKey
+
+relationship CoalSupplyvsDemand_RegionKey_Region
+	fromColumn: 'Coal Supply vs Demand'.RegionKey
+	toColumn: Region.RegionKey
+
+relationship CoalReorder_RegionKey_Region
+	fromColumn: 'Coal Reorder'.RegionKey
+	toColumn: Region.RegionKey
+
+relationship NiceList_AgeRange_AgeRange
+	fromColumn: NiceList.AgeRange
+	toColumn: AgeRange.AgeRange
+
+relationship GiftSupplyvsDemand_AgeRange_AgeRange
+	fromColumn: 'Gift Supply vs Demand'.AgeRange
+	toColumn: AgeRange.AgeRange
+
+relationship ElfAcceleration_AgeRange_AgeRange
+	fromColumn: 'Elf Acceleration'.AgeRange
+	toColumn: AgeRange.AgeRange
+
+relationship NiceList_Outcome_ScoreBand
+	fromColumn: NiceList.Outcome
+	toColumn: ScoreBand.Outcome
+
+relationship YearlyOutcome_ChildId_NiceList
+	fromCardinality: many
+	toCardinality: many
+	crossFilteringBehavior: oneDirection
+	fromColumn: YearlyOutcome.ChildId
+	toColumn: NiceList.ChildId
+
+relationship Sibling_HouseholdId_NiceList
+	fromCardinality: many
+	toCardinality: many
+	crossFilteringBehavior: oneDirection
+	fromColumn: Sibling.HouseholdId
+	toColumn: NiceList.HouseholdId

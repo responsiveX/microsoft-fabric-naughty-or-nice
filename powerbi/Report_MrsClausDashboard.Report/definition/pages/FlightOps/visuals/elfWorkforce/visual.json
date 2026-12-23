@@ -1,0 +1,250 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "elfWorkforce",
+  "position": {
+    "x": 646,
+    "y": 446,
+    "z": 0,
+    "width": 305,
+    "height": 152,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Elf Acceleration"
+                    }
+                  },
+                  "Property": "GiftTier"
+                }
+              },
+              "queryRef": "Elf Acceleration.GiftTier",
+              "nativeQueryRef": "GiftTier",
+              "displayName": "Gift tier"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Elf Acceleration"
+                    }
+                  },
+                  "Property": "Elves On Duty"
+                }
+              },
+              "queryRef": "Elf Acceleration.Elves On Duty",
+              "nativeQueryRef": "Elves On Duty",
+              "displayName": "Elves"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Elf Acceleration"
+                    }
+                  },
+                  "Property": "Overtime (h/day)"
+                }
+              },
+              "queryRef": "Elf Acceleration.Overtime (h/day)",
+              "nativeQueryRef": "Overtime (h/day)",
+              "displayName": "OT (h)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Elf Acceleration"
+                    }
+                  },
+                  "Property": "Morale"
+                }
+              },
+              "queryRef": "Elf Acceleration.Morale",
+              "nativeQueryRef": "Morale",
+              "displayName": "Morale"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Elf Acceleration"
+                    }
+                  },
+                  "Property": "Cocoa (mugs/day)"
+                }
+              },
+              "queryRef": "Elf Acceleration.Cocoa (mugs/day)",
+              "nativeQueryRef": "Cocoa (mugs/day)",
+              "displayName": "Cocoa"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Elf Acceleration"
+                  }
+                },
+                "Property": "GiftTier"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Elf Acceleration.GiftTier"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "36.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Elf Acceleration.Elves On Duty"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "42.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Elf Acceleration.Overtime (h/day)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "50.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Elf Acceleration.Morale"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "44.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Elf Acceleration.Cocoa (mugs/day)"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Schema": "extension",
+                          "Entity": "Elf Acceleration"
+                        }
+                      },
+                      "Property": "Morale Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Elf Acceleration.Morale"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Elves: overtime instead of new elves'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

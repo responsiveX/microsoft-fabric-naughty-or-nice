@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SemanticModel_NiceList",
+    "description": "Direct Lake model on GoldWarehouse for the Mrs. Claus Dashboard and Child History reports."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5b7c8e2a-41d6-4a3f-9c61-0d2e8f4b7a93"
+  }
+}

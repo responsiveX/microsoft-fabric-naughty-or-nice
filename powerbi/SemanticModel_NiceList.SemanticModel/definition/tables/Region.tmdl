@@ -1,0 +1,48 @@
+/// The regions of each country, in Christmas Eve delivery order.
+table Region
+
+	column CountryCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+	column RegionCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RegionCode
+		sortByColumn: DeliveryOrder
+
+	column RegionKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column RegionName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RegionName
+		sortByColumn: DeliveryOrder
+
+	column RegionType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RegionType
+
+	column DeliveryOrder
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DeliveryOrder
+
+	column TimeZone
+		dataType: string
+		summarizeBy: none
+		sourceColumn: TimeZone
+
+	partition Region = entity
+		mode: directLake
+		source
+			entityName: Region
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,24 @@
+<Project Sdk="MSTest.Sdk/4.5.3">
+
+  <PropertyGroup>
+    <!-- Escalates the info-level MSTEST rules to warnings, and MSTEST0003 to an error. -->
+    <MSTestAnalysisMode>Recommended</MSTestAnalysisMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NorthPole.Hotline\NorthPole.Hotline.csproj" />
+    <ProjectReference Include="..\..\src\NorthPole.Hotline.Data.Azure.Blobs\NorthPole.Hotline.Data.Azure.Blobs.csproj" />
+    <ProjectReference Include="..\..\src\NorthPole.Hotline.Data.Sql\NorthPole.Hotline.Data.Sql.csproj" />
+    <ProjectReference Include="..\..\src\NorthPole.Hotline.Messaging.Azure.EventHubs\NorthPole.Hotline.Messaging.Azure.EventHubs.csproj" />
+    <ProjectReference Include="..\..\src\NorthPole.Hotline.Web.Api\NorthPole.Hotline.Web.Api.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="Shouldly" />
+  </ItemGroup>
+
+</Project>

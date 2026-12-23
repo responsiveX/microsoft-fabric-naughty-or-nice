@@ -1,0 +1,66 @@
+/// Each workbench's latest clean report and its supply by Christmas Eve.
+table 'Gift Supply by Workbench'
+
+	column CountryCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+	column WorkbenchName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: WorkbenchName
+
+	column GiftTier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: GiftTier
+
+	column AgeRange
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeRange
+
+	column LatestReportDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: LatestReportDate
+
+	column GiftsOnHand
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: GiftsOnHand
+
+	column ProductionRatePerDay
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: ProductionRatePerDay
+
+	column ElvesAssigned
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: ElvesAssigned
+
+	column DaysToChristmasEve
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DaysToChristmasEve
+
+	column SupplyByChristmasEve
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: SupplyByChristmasEve
+
+	partition 'Gift Supply by Workbench' = entity
+		mode: directLake
+		source
+			entityName: vGiftSupplyByWorkbench
+			schemaName: dbo
+			expressionSource: DatabaseQuery

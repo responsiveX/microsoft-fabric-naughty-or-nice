@@ -1,0 +1,397 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "flightPlan",
+  "position": {
+    "x": 12,
+    "y": 184,
+    "z": 0,
+    "width": 744,
+    "height": 250,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Region"
+                    }
+                  },
+                  "Property": "DeliveryOrder"
+                }
+              },
+              "queryRef": "Region.DeliveryOrder",
+              "nativeQueryRef": "DeliveryOrder",
+              "displayName": "Stop"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Region"
+                    }
+                  },
+                  "Property": "RegionName"
+                }
+              },
+              "queryRef": "Region.RegionName",
+              "nativeQueryRef": "RegionName",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Region"
+                    }
+                  },
+                  "Property": "Local Midnight (UTC)"
+                }
+              },
+              "queryRef": "Region.Local Midnight (UTC)",
+              "nativeQueryRef": "Local Midnight (UTC)",
+              "displayName": "Midnight (UTC)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NiceList"
+                    }
+                  },
+                  "Property": "Nice Children"
+                }
+              },
+              "queryRef": "NiceList.Nice Children",
+              "nativeQueryRef": "Nice Children",
+              "displayName": "Presents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NiceList"
+                    }
+                  },
+                  "Property": "Coal Lumps Earned"
+                }
+              },
+              "queryRef": "NiceList.Coal Lumps Earned",
+              "nativeQueryRef": "Coal Lumps Earned",
+              "displayName": "Coal lumps"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Region"
+                    }
+                  },
+                  "Property": "Stop Weather"
+                }
+              },
+              "queryRef": "Region.Stop Weather",
+              "nativeQueryRef": "Stop Weather",
+              "displayName": "Weather"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Region"
+                    }
+                  },
+                  "Property": "Stop Temperature (C)"
+                }
+              },
+              "queryRef": "Region.Stop Temperature (C)",
+              "nativeQueryRef": "Stop Temperature (C)",
+              "displayName": "°C"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Region"
+                    }
+                  },
+                  "Property": "Stop Wind (km/h)"
+                }
+              },
+              "queryRef": "Region.Stop Wind (km/h)",
+              "nativeQueryRef": "Stop Wind (km/h)",
+              "displayName": "Wind km/h"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Region"
+                    }
+                  },
+                  "Property": "Stop Storm Risk"
+                }
+              },
+              "queryRef": "Region.Stop Storm Risk",
+              "nativeQueryRef": "Stop Storm Risk",
+              "displayName": "Storm"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Region"
+                    }
+                  },
+                  "Property": "Stop Flight Risk"
+                }
+              },
+              "queryRef": "Region.Stop Flight Risk",
+              "nativeQueryRef": "Stop Flight Risk",
+              "displayName": "Risk"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Region"
+                  }
+                },
+                "Property": "DeliveryOrder"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "40.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Region.DeliveryOrder"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Region.RegionName"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Region.Local Midnight (UTC)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "NiceList.Nice Children"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "56.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "NiceList.Coal Lumps Earned"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "136.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Region.Stop Weather"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "30.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Region.Stop Temperature (C)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "42.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Region.Stop Wind (km/h)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "42.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Region.Stop Storm Risk"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "58.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Region.Stop Flight Risk"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Schema": "extension",
+                          "Entity": "Region"
+                        }
+                      },
+                      "Property": "Flight Risk Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Region.Stop Flight Risk"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Flight plan: each stop at local midnight, in delivery order'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
