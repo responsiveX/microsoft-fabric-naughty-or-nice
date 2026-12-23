@@ -2,7 +2,7 @@
 
 This repository holds the code of the North Pole DataWorks demo from Festive Tech Calendar 2026. The demo builds Santa's Naughty or Nice List in Microsoft Fabric from five Azure data sources. All the data is synthetic.
 
-It holds the Azure side of the demo: the infrastructure, the data generator and loader, and the Hotline web app. It also holds the notebooks of the Fabric workspace, which you can import into your own workspace to see their logic, and a SQL script that creates the tables, stored procedures and views of the gold warehouse. It does not hold the other Fabric workspace items (pipelines, lakehouses, the warehouse itself, the real-time items, the semantic model and the reports). Those items refer to the connections and resources of our own Fabric workspace, so a copy of them would not work in another workspace. The video and the blog series show how we built them.
+It holds the Azure side of the demo: the infrastructure, the data generator and loader, and the Hotline web app. It also holds parts of the Fabric workspace that work in your own workspace: the notebooks, the queries of the spreadsheet dataflow, a SQL script that creates the tables, stored procedures and views of the gold warehouse, a KQL script for the real-time database, and the semantic model and reports, with placeholders for your warehouse. It does not hold the other Fabric workspace items (pipelines, lakehouses, the warehouse itself, the Copy job, the mirrored database and the other real-time items). Those items refer to the connections and resources of our own Fabric workspace, so a copy of them would not work in another workspace. The video and the blog series show how we built them.
 
 ## Watch the Video and Read the Posts
 
@@ -31,6 +31,7 @@ It holds the Azure side of the demo: the infrastructure, the data generator and 
 | [dataflows/](dataflows/) | The Power Query M queries of the Dataflow Gen2 that loads the supplier spreadsheets, one `.pq` file for each query. See [Import the Dataflow Queries](#import-the-dataflow-queries). |
 | [notebooks/](notebooks/) | The PySpark notebooks of the Fabric workspace, to import into your own workspace. See [Import the Notebooks](#import-the-notebooks). |
 | [warehouse/](warehouse/) | `create_gold_warehouse_objects.sql`, which creates the tables, stored procedures and views of the gold warehouse. See [Create the Gold Warehouse Objects](#create-the-gold-warehouse-objects). |
+| [powerbi/](powerbi/) | The semantic model and the two Power BI reports, in the format of Fabric Git integration. See [Add the Semantic Model and Reports](#add-the-semantic-model-and-reports). |
 | [kql/](kql/) | `HotlineKqlDatabase.kql`, which creates the tables and functions of the Hotline's KQL database. See [Create the KQL Database Objects](#create-the-kql-database-objects). |
 | [azure.yaml](azure.yaml) | The Azure Developer CLI (azd) project, which deploys the template and the web app. |
 
@@ -190,6 +191,33 @@ The real-time posts read the behaviour reports with KQL functions in `HotlineKql
 2. Open a KQL queryset of `HotlineKqlDatabase`, paste the script, place the cursor in it, and select **Run**.
 
 The script is idempotent: it creates only the tables that are missing, keeps the data in existing ones, and creates or updates every function.
+
+## Add the Semantic Model and Reports
+
+The folders in [powerbi/](powerbi/) are the semantic model and the two Power BI reports from the Day 12 post, From Data to Decisions: Supply vs. Demand Views and Power BI on Fabric. They're in the format that Fabric Git integration uses, with the model in TMDL and the reports in PBIR:
+
+| Folder | What it is |
+| --- | --- |
+| `SemanticModel_NiceList.SemanticModel` | The semantic model. It reads `GoldWarehouse` in Direct Lake mode, including the supply and demand views, and has the measures that the reports use |
+| `Report_MrsClausDashboard.Report` | The Mrs. Claus Dashboard: toy production, coal coverage, the coal to reorder, and a second page, Christmas Eve Flight Ops |
+| `Report_ChildHistory.Report` | The drill-through report: every Christmas of one child in the Great Scroll |
+
+Before you start, the model needs data to read:
+
+- The tables, stored procedures and views in `GoldWarehouse` (see [Create the Gold Warehouse Objects](#create-the-gold-warehouse-objects)).
+- The Nice List and the gift and coal supply loaded into gold, by the pipeline from the Day 8 post with the supply branches that the Day 12 post adds.
+
+Then add the items to your workspace:
+
+1. Open `powerbi/SemanticModel_NiceList.SemanticModel/definition/expressions.tmdl`, and replace the two placeholders:
+   - `<goldWarehouseSqlEndpoint>`: the SQL connection string of `GoldWarehouse`. In the warehouse, open **Settings** > **SQL endpoint**, and copy the connection string.
+   - `<goldWarehouseId>`: the ID of `GoldWarehouse`. Open the warehouse, and copy the ID from the browser address, after `/datawarehouses/`.
+2. Connect your workspace to a Git repository in **Workspace settings** > **Git integration**, if it isn't connected yet.
+3. Copy the three folders into the folder of that repository that the workspace syncs, and commit and push them.
+4. In the workspace, select **Source control** > **Updates** > **Update all**. Fabric creates the semantic model and the two reports.
+5. Open `Report_MrsClausDashboard`. To see a child's history, right-click a child in a table, and select **Drill through** > **Child History**.
+
+The reports find the model by its folder name (`../SemanticModel_NiceList.SemanticModel` in each `definition.pbir`), so keep the three folders side by side. If your warehouse has another name, the model still works: it finds the warehouse by the endpoint and ID, not by name.
 
 ## Run the Scenarios
 

@@ -1,0 +1,10 @@
+/// The GoldWarehouse SQL endpoint. Every table is a Direct Lake entity of it. A query that reads a view falls
+/// back to DirectQuery. Replace <goldWarehouseSqlEndpoint> with the SQL connection string of your GoldWarehouse,
+/// and <goldWarehouseId> with its ID. See "Add the Semantic Model and Reports" in the README.
+expression DatabaseQuery =
+		let
+			database = Sql.Database("<goldWarehouseSqlEndpoint>", "<goldWarehouseId>")
+		in
+			database
+
+	annotation PBI_IncludeFutureArtifacts = False

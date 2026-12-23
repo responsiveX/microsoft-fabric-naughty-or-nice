@@ -1,0 +1,77 @@
+/// Each child's outcome in each past year, from the Great Scroll Archive.
+table YearlyOutcome
+
+	column ChildId
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: ChildId
+
+	column Year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column CountryCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+	column AgeAtChristmas
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: AgeAtChristmas
+
+	column StartingScore
+		dataType: decimal
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: StartingScore
+
+	column FinalScore
+		dataType: decimal
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: FinalScore
+
+	column ScoreDelta
+		dataType: decimal
+		formatString: +0.00;-0.00;0.00
+		summarizeBy: none
+		sourceColumn: ScoreDelta
+
+	column ListPlacement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ListPlacement
+
+	column Outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	column CoalLumps
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: CoalLumps
+
+	column WasOnTheBubble
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: WasOnTheBubble
+
+	column SantasNotes
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SantasNotes
+
+	partition YearlyOutcome = entity
+		mode: directLake
+		source
+			entityName: YearlyOutcome
+			schemaName: dbo
+			expressionSource: DatabaseQuery

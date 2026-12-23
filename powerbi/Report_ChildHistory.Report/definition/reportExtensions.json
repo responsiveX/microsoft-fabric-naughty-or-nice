@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/reportExtension/1.0.0/schema.json",
+  "name": "extension",
+  "entities": [
+    {
+      "name": "Sibling",
+      "measures": [
+        {
+          "name": "Sibling First Name",
+          "dataType": "Text",
+          "expression": "IF ( CALCULATE ( HASONEVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ), VAR Slot = SELECTEDVALUE ( Region[DeliveryOrder] ) VAR Me = CALCULATE ( SELECTEDVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ) VAR Home = CALCULATETABLE ( VALUES ( NiceList[HouseholdId] ), REMOVEFILTERS ( Region ) ) VAR Others = CALCULATETABLE ( FILTER ( SUMMARIZE ( Sibling, Sibling[ChildId], Sibling[AgeAtChristmasEve], Sibling[FirstName], Sibling[LastName], Sibling[CurrentScore], Sibling[ListPlacement], Sibling[Outcome] ), Sibling[ChildId] <> Me ), REMOVEFILTERS ( NiceList ), REMOVEFILTERS ( Region ), TREATAS ( Home, Sibling[HouseholdId] ) ) VAR Ranked = ADDCOLUMNS ( Others, \"@Slot\", VAR ThisAge = Sibling[AgeAtChristmasEve] VAR ThisId = Sibling[ChildId] RETURN 1 + COUNTROWS ( FILTER ( Others, Sibling[AgeAtChristmasEve] > ThisAge || ( Sibling[AgeAtChristmasEve] = ThisAge && Sibling[ChildId] < ThisId ) ) ) ) RETURN MAXX ( FILTER ( Ranked, [@Slot] = Slot ), Sibling[FirstName] ) )"
+        },
+        {
+          "name": "Sibling Last Name",
+          "dataType": "Text",
+          "expression": "IF ( CALCULATE ( HASONEVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ), VAR Slot = SELECTEDVALUE ( Region[DeliveryOrder] ) VAR Me = CALCULATE ( SELECTEDVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ) VAR Home = CALCULATETABLE ( VALUES ( NiceList[HouseholdId] ), REMOVEFILTERS ( Region ) ) VAR Others = CALCULATETABLE ( FILTER ( SUMMARIZE ( Sibling, Sibling[ChildId], Sibling[AgeAtChristmasEve], Sibling[FirstName], Sibling[LastName], Sibling[CurrentScore], Sibling[ListPlacement], Sibling[Outcome] ), Sibling[ChildId] <> Me ), REMOVEFILTERS ( NiceList ), REMOVEFILTERS ( Region ), TREATAS ( Home, Sibling[HouseholdId] ) ) VAR Ranked = ADDCOLUMNS ( Others, \"@Slot\", VAR ThisAge = Sibling[AgeAtChristmasEve] VAR ThisId = Sibling[ChildId] RETURN 1 + COUNTROWS ( FILTER ( Others, Sibling[AgeAtChristmasEve] > ThisAge || ( Sibling[AgeAtChristmasEve] = ThisAge && Sibling[ChildId] < ThisId ) ) ) ) RETURN MAXX ( FILTER ( Ranked, [@Slot] = Slot ), Sibling[LastName] ) )"
+        },
+        {
+          "name": "Sibling Age",
+          "dataType": "Integer",
+          "expression": "IF ( CALCULATE ( HASONEVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ), VAR Slot = SELECTEDVALUE ( Region[DeliveryOrder] ) VAR Me = CALCULATE ( SELECTEDVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ) VAR Home = CALCULATETABLE ( VALUES ( NiceList[HouseholdId] ), REMOVEFILTERS ( Region ) ) VAR Others = CALCULATETABLE ( FILTER ( SUMMARIZE ( Sibling, Sibling[ChildId], Sibling[AgeAtChristmasEve], Sibling[FirstName], Sibling[LastName], Sibling[CurrentScore], Sibling[ListPlacement], Sibling[Outcome] ), Sibling[ChildId] <> Me ), REMOVEFILTERS ( NiceList ), REMOVEFILTERS ( Region ), TREATAS ( Home, Sibling[HouseholdId] ) ) VAR Ranked = ADDCOLUMNS ( Others, \"@Slot\", VAR ThisAge = Sibling[AgeAtChristmasEve] VAR ThisId = Sibling[ChildId] RETURN 1 + COUNTROWS ( FILTER ( Others, Sibling[AgeAtChristmasEve] > ThisAge || ( Sibling[AgeAtChristmasEve] = ThisAge && Sibling[ChildId] < ThisId ) ) ) ) RETURN MAXX ( FILTER ( Ranked, [@Slot] = Slot ), Sibling[AgeAtChristmasEve] ) )",
+          "formatString": "0"
+        },
+        {
+          "name": "Sibling Score",
+          "dataType": "Double",
+          "expression": "IF ( CALCULATE ( HASONEVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ), VAR Slot = SELECTEDVALUE ( Region[DeliveryOrder] ) VAR Me = CALCULATE ( SELECTEDVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ) VAR Home = CALCULATETABLE ( VALUES ( NiceList[HouseholdId] ), REMOVEFILTERS ( Region ) ) VAR Others = CALCULATETABLE ( FILTER ( SUMMARIZE ( Sibling, Sibling[ChildId], Sibling[AgeAtChristmasEve], Sibling[FirstName], Sibling[LastName], Sibling[CurrentScore], Sibling[ListPlacement], Sibling[Outcome] ), Sibling[ChildId] <> Me ), REMOVEFILTERS ( NiceList ), REMOVEFILTERS ( Region ), TREATAS ( Home, Sibling[HouseholdId] ) ) VAR Ranked = ADDCOLUMNS ( Others, \"@Slot\", VAR ThisAge = Sibling[AgeAtChristmasEve] VAR ThisId = Sibling[ChildId] RETURN 1 + COUNTROWS ( FILTER ( Others, Sibling[AgeAtChristmasEve] > ThisAge || ( Sibling[AgeAtChristmasEve] = ThisAge && Sibling[ChildId] < ThisId ) ) ) ) RETURN MAXX ( FILTER ( Ranked, [@Slot] = Slot ), Sibling[CurrentScore] ) )",
+          "formatString": "0.00"
+        },
+        {
+          "name": "Sibling List",
+          "dataType": "Text",
+          "expression": "IF ( CALCULATE ( HASONEVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ), VAR Slot = SELECTEDVALUE ( Region[DeliveryOrder] ) VAR Me = CALCULATE ( SELECTEDVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ) VAR Home = CALCULATETABLE ( VALUES ( NiceList[HouseholdId] ), REMOVEFILTERS ( Region ) ) VAR Others = CALCULATETABLE ( FILTER ( SUMMARIZE ( Sibling, Sibling[ChildId], Sibling[AgeAtChristmasEve], Sibling[FirstName], Sibling[LastName], Sibling[CurrentScore], Sibling[ListPlacement], Sibling[Outcome] ), Sibling[ChildId] <> Me ), REMOVEFILTERS ( NiceList ), REMOVEFILTERS ( Region ), TREATAS ( Home, Sibling[HouseholdId] ) ) VAR Ranked = ADDCOLUMNS ( Others, \"@Slot\", VAR ThisAge = Sibling[AgeAtChristmasEve] VAR ThisId = Sibling[ChildId] RETURN 1 + COUNTROWS ( FILTER ( Others, Sibling[AgeAtChristmasEve] > ThisAge || ( Sibling[AgeAtChristmasEve] = ThisAge && Sibling[ChildId] < ThisId ) ) ) ) RETURN MAXX ( FILTER ( Ranked, [@Slot] = Slot ), Sibling[ListPlacement] ) )"
+        },
+        {
+          "name": "Sibling Outcome",
+          "dataType": "Text",
+          "expression": "IF ( CALCULATE ( HASONEVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ), VAR Slot = SELECTEDVALUE ( Region[DeliveryOrder] ) VAR Me = CALCULATE ( SELECTEDVALUE ( NiceList[ChildId] ), REMOVEFILTERS ( Region ) ) VAR Home = CALCULATETABLE ( VALUES ( NiceList[HouseholdId] ), REMOVEFILTERS ( Region ) ) VAR Others = CALCULATETABLE ( FILTER ( SUMMARIZE ( Sibling, Sibling[ChildId], Sibling[AgeAtChristmasEve], Sibling[FirstName], Sibling[LastName], Sibling[CurrentScore], Sibling[ListPlacement], Sibling[Outcome] ), Sibling[ChildId] <> Me ), REMOVEFILTERS ( NiceList ), REMOVEFILTERS ( Region ), TREATAS ( Home, Sibling[HouseholdId] ) ) VAR Ranked = ADDCOLUMNS ( Others, \"@Slot\", VAR ThisAge = Sibling[AgeAtChristmasEve] VAR ThisId = Sibling[ChildId] RETURN 1 + COUNTROWS ( FILTER ( Others, Sibling[AgeAtChristmasEve] > ThisAge || ( Sibling[AgeAtChristmasEve] = ThisAge && Sibling[ChildId] < ThisId ) ) ) ) RETURN MAXX ( FILTER ( Ranked, [@Slot] = Slot ), Sibling[Outcome] ) )"
+        }
+      ]
+    },
+    {
+      "name": "YearlyOutcome",
+      "measures": [
+        {
+          "name": "Was On the Bubble",
+          "dataType": "Text",
+          "expression": "IF ( HASONEVALUE ( YearlyOutcome[Year] ), IF ( CALCULATE ( COUNTROWS ( YearlyOutcome ), YearlyOutcome[WasOnTheBubble] = TRUE () ) > 0, \"Yes\", \"No\" ) )"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "foundChildren",
+  "position": {
+    "x": 524,
+    "y": 482,
+    "z": 0,
+    "width": 472,
+    "height": 226,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NiceList"
+                    }
+                  },
+                  "Property": "FirstName"
+                }
+              },
+              "queryRef": "NiceList.FirstName",
+              "nativeQueryRef": "FirstName",
+              "displayName": "First name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NiceList"
+                    }
+                  },
+                  "Property": "LastName"
+                }
+              },
+              "queryRef": "NiceList.LastName",
+              "nativeQueryRef": "LastName",
+              "displayName": "Last name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NiceList"
+                    }
+                  },
+                  "Property": "AgeAtChristmasEve"
+                }
+              },
+              "queryRef": "NiceList.AgeAtChristmasEve",
+              "nativeQueryRef": "AgeAtChristmasEve",
+              "displayName": "Age"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NiceList"
+                    }
+                  },
+                  "Property": "CityName"
+                }
+              },
+              "queryRef": "NiceList.CityName",
+              "nativeQueryRef": "CityName",
+              "displayName": "City"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NiceList"
+                    }
+                  },
+                  "Property": "CurrentScore"
+                }
+              },
+              "queryRef": "NiceList.CurrentScore",
+              "nativeQueryRef": "CurrentScore",
+              "displayName": "Score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NiceList"
+                    }
+                  },
+                  "Property": "ListPlacement"
+                }
+              },
+              "queryRef": "NiceList.ListPlacement",
+              "nativeQueryRef": "ListPlacement",
+              "displayName": "List"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NiceList"
+                    }
+                  },
+                  "Property": "ChildId"
+                }
+              },
+              "queryRef": "NiceList.ChildId",
+              "nativeQueryRef": "ChildId",
+              "displayName": " "
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "NiceList"
+                  }
+                },
+                "Property": "ChildId"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "NiceList.FirstName"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "NiceList.LastName"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "32.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "NiceList.AgeAtChristmasEve"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "96.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "NiceList.CityName"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "44.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "NiceList.CurrentScore"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "50.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "NiceList.ListPlacement"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "NiceList.ChildId"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Featured children first. Right-click one for their history.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "listedChildren",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "NiceList"
+              }
+            },
+            "Property": "ChildId"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "NiceList",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "ChildId"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00000000-0000-4000-8000-000000000001'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00000000-0000-4000-8000-000000000002'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00000000-0000-4000-8000-000000000003'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00000000-0000-4000-8000-000000000004'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00000000-0000-4000-8000-000000000005'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00000803-bb94-4b9a-8346-1d19e17f2f4b'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00003c9b-7fdb-4479-9d09-c6af8068bddb'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'0000e38a-da97-4e73-ab0b-bc9243f1e78d'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'0000bdc2-b87a-4318-b6eb-234d4f4425e4'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'0001c9e0-c75c-4d52-9567-274ff8df6cfc'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00023b92-2857-43e9-b433-77d2949e9d23'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'0002c965-46d1-415b-9394-8fb902bf3191'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'0003fd43-fc6e-4cb4-b07b-5d62f0d0f835'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'0006309c-4324-4877-9bc2-0b86dd6549d3'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00008649-cf65-4c5d-a3bd-5a5cc87fea25'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'00029de5-c4c7-40d9-bb13-ebaa864d47d5'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'000002b0-413e-43d7-a206-1bdbfcf9e2da'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'0000539d-8d73-407c-a8fa-6a75e9d1eae2'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'000001f5-9d69-4f6b-bef7-6a71675c6a61'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'000002d7-3d7f-408e-9032-a93c9c79a8d8'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

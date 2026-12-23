@@ -1,0 +1,146 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "thisChristmas",
+  "position": {
+    "x": 944,
+    "y": 8,
+    "z": 0,
+    "width": 320,
+    "height": 158,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "ListPlacement"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.ListPlacement)",
+              "nativeQueryRef": "Max of ListPlacement",
+              "displayName": "List"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "Outcome"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.Outcome)",
+              "nativeQueryRef": "Max of Outcome",
+              "displayName": "Outcome"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "CoalLumps"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.CoalLumps)",
+              "nativeQueryRef": "Max of CoalLumps",
+              "displayName": "Coal lumps"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "ScoreDeltaYearToDate"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.ScoreDeltaYearToDate)",
+              "nativeQueryRef": "Max of ScoreDeltaYearToDate",
+              "displayName": "Change this year"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "LastYearOutcome"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.LastYearOutcome)",
+              "nativeQueryRef": "Max of LastYearOutcome",
+              "displayName": "Last year"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'This Christmas'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

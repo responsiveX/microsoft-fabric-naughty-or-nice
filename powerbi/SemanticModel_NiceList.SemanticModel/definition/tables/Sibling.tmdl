@@ -1,0 +1,72 @@
+/// A second copy of NiceList for the siblings on the Child History report. It is related to NiceList on HouseholdId, so the child that the report shows filters it to their household.
+table Sibling
+
+	/// 1 for a child in the same household as the child on the page, other than that child. Use it as a visual filter.
+	measure 'Is Sibling' = ```
+			IF (
+			    HASONEVALUE ( NiceList[ChildId] ),
+			    INT ( NOT ( SELECTEDVALUE ( Sibling[ChildId] ) IN VALUES ( NiceList[ChildId] ) ) )
+			)
+			```
+		formatString: 0
+
+	column ChildId
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: ChildId
+
+	column HouseholdId
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: HouseholdId
+
+	column FirstName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FirstName
+
+	column PreferredName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PreferredName
+
+	column LastName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LastName
+
+	column AgeAtChristmasEve
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: AgeAtChristmasEve
+
+	column CurrentScore
+		dataType: decimal
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: CurrentScore
+
+	column ListPlacement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ListPlacement
+
+	column Outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	column IsOnTheBubble
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IsOnTheBubble
+
+	partition Sibling = entity
+		mode: directLake
+		source
+			entityName: NiceList
+			schemaName: dbo
+			expressionSource: DatabaseQuery

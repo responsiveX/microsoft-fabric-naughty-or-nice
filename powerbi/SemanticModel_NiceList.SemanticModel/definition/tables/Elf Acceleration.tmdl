@@ -1,0 +1,128 @@
+/// The Elf Acceleration Report: the production rate and the elves that meet demand by Christmas Eve.
+table 'Elf Acceleration'
+
+	measure 'Elves To Add' = SUMX ( FILTER ( 'Elf Acceleration', 'Elf Acceleration'[ElvesChange] > 0 ), 'Elf Acceleration'[ElvesChange] )
+		formatString: #,0
+
+	measure 'Elves To Reassign' = SUMX ( FILTER ( 'Elf Acceleration', 'Elf Acceleration'[ElvesChange] < 0 ), - 'Elf Acceleration'[ElvesChange] )
+		formatString: #,0
+
+	column CountryCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+	column GiftTier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: GiftTier
+		sortByColumn: GiftTierSortOrder
+
+	column GiftTierSortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: GiftTierSortOrder
+
+	column AgeRange
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeRange
+		sortByColumn: AgeRangeSortOrder
+
+	column AgeRangeLabel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeRangeLabel
+		sortByColumn: AgeRangeSortOrder
+
+	column AgeRangeSortOrder
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: AgeRangeSortOrder
+
+	column ProductionStatus
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductionStatus
+
+	column DemandGifts
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: DemandGifts
+
+	column SupplyByChristmasEve
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: SupplyByChristmasEve
+
+	column CoverageRatio
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: CoverageRatio
+
+	column ProductionGap
+		dataType: int64
+		formatString: #,0;-#,0;0
+		summarizeBy: sum
+		sourceColumn: ProductionGap
+
+	column Workbenches
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Workbenches
+
+	column ElvesAssigned
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: ElvesAssigned
+
+	column ProductionRatePerDay
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: ProductionRatePerDay
+
+	column RequiredProductionRatePerDay
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: RequiredProductionRatePerDay
+
+	column RateChangePerDay
+		dataType: int64
+		formatString: +#,0;-#,0;0
+		summarizeBy: sum
+		sourceColumn: RateChangePerDay
+
+	column GiftsPerElfPerDay
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: GiftsPerElfPerDay
+
+	column ElvesNeeded
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: ElvesNeeded
+
+	column ElvesChange
+		dataType: int64
+		formatString: +#,0;-#,0;0
+		summarizeBy: sum
+		sourceColumn: ElvesChange
+
+	partition 'Elf Acceleration' = entity
+		mode: directLake
+		source
+			entityName: vElfAcceleration
+			schemaName: dbo
+			expressionSource: DatabaseQuery

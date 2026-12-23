@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "aboutChild",
+  "position": {
+    "x": 16,
+    "y": 86,
+    "z": 0,
+    "width": 600,
+    "height": 80,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "AgeAtChristmasEve"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.AgeAtChristmasEve)",
+              "nativeQueryRef": "Max of AgeAtChristmasEve",
+              "displayName": "Age on Christmas Eve"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "CityName"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.CityName)",
+              "nativeQueryRef": "Max of CityName",
+              "displayName": "City"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "RegionName"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.RegionName)",
+              "nativeQueryRef": "Max of RegionName",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "YearsOnRecord"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.YearsOnRecord)",
+              "nativeQueryRef": "Max of YearsOnRecord",
+              "displayName": "Years on record"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "NiceList"
+                        }
+                      },
+                      "Property": "YearsOnNaughtyList"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(NiceList.YearsOnNaughtyList)",
+              "nativeQueryRef": "Max of YearsOnNaughtyList",
+              "displayName": "Years on the Naughty list"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

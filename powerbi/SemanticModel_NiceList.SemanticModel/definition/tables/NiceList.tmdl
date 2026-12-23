@@ -1,0 +1,253 @@
+/// Each child's place on the Nice List for the scoring year, with their names, city, and region.
+table NiceList
+
+	/// When Santa leaves the North Pole on Christmas Eve, in UTC. Decided on 2026-11-19.
+	measure 'Santa Departs (UTC)' = DATE ( 2026, 12, 24 ) + TIME ( 10, 0, 0 )
+		formatString: yyyy-mm-dd hh:nn
+
+	/// Whole hours from now until Santa departs. Power BI evaluates UTCNOW when the visual runs, so no refresh is needed.
+	measure 'Hours Until Departure' = ```
+			VAR HoursLeft = ( [Santa Departs (UTC)] - UTCNOW () ) * 24
+			RETURN MAX ( 0, INT ( HoursLeft ) )
+			```
+		formatString: #,0
+
+	/// The countdown as text: days and hours above 48 hours, then hours.
+	measure Countdown = ```
+			VAR HoursLeft = [Hours Until Departure]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        HoursLeft <= 0, "Santa has left!",
+			        HoursLeft > 48, FORMAT ( INT ( HoursLeft / 24 ), "0" ) & " days " & FORMAT ( MOD ( HoursLeft, 24 ), "0" ) & " hours",
+			        FORMAT ( HoursLeft, "0" ) & " hours"
+			    )
+			```
+
+	/// Children on the list.
+	measure Children = COUNTROWS ( NiceList )
+		formatString: #,0
+
+	measure 'Nice Children' = CALCULATE ( [Children], NiceList[ListPlacement] = "Nice" )
+		formatString: #,0
+
+	measure 'Naughty Children' = CALCULATE ( [Children], NiceList[ListPlacement] = "Naughty" )
+		formatString: #,0
+
+	/// The share of children on the Nice list.
+	measure 'Nice Share' = DIVIDE ( [Nice Children], [Children] )
+		formatString: 0.0%
+
+	/// Half of the children: the target line of the Nice-o-Meter.
+	measure 'Halfway Line' = DIVIDE ( [Children], 2 )
+		formatString: #,0
+
+	/// Children with a score from 45.00 to 55.00, who could still change lists.
+	measure 'Children On the Bubble' = CALCULATE ( [Children], NiceList[IsOnTheBubble] = TRUE () )
+		formatString: #,0
+
+	measure 'Coal Lumps Earned' = SUM ( NiceList[CoalLumps] )
+		formatString: #,0
+
+	/// How far the child's score is from 50.00, the line between the lists. Sorts the bubble list, closest first.
+	measure 'Distance From the Line' = ABS ( MAX ( NiceList[CurrentScore] ) - 50 )
+		formatString: 0.00
+
+	/// When the Nice List in gold was scored. The reports show the list as of this time.
+	measure 'List As Of' = MAX ( NiceList[ScoredAtUtc] )
+		formatString: yyyy-mm-dd hh:nn
+
+	/// The line between the lists: a score of 50.00 or more is Nice. The target of the score gauge.
+	measure 'Nice Line' = 50
+		formatString: 0.00
+
+	/// The preferred name, or the first name, and the last name of one child.
+	measure 'Child Name' = ```
+			VAR FirstName = COALESCE ( SELECTEDVALUE ( NiceList[PreferredName] ), SELECTEDVALUE ( NiceList[FirstName] ) )
+			RETURN IF ( HASONEVALUE ( NiceList[ChildId] ), FirstName & " " & SELECTEDVALUE ( NiceList[LastName] ) )
+			```
+
+	/// Bar colour of an outcome: greens for the Nice outcomes, orange to dark red for the coal outcomes.
+	measure 'Outcome Color' = ```
+			SWITCH (
+			    SELECTEDVALUE ( ScoreBand[Outcome] ),
+			    "Sleigh-Grade", "#2FA36B",
+			    "Big Bow", "#45B585",
+			    "Under the Tree", "#74C69D",
+			    "Stocking Stuffer", "#B7E4C7",
+			    "A Single Lump", "#F4A259",
+			    "A Stocking Full", "#E5604F",
+			    "The Full Scuttle", "#A4161A"
+			)
+			```
+
+	/// 1 when a last name is picked. The name search lists children only then, because the full list is too big.
+	measure 'Name Picked' = INT ( ISFILTERED ( NiceList[LastName] ) )
+		formatString: 0
+
+	column ChildId
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ChildId
+
+	column ScoringYear
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ScoringYear
+
+	column CountryCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+	column RegionCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RegionCode
+
+	column RegionKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column RegionName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RegionName
+
+	column CityId
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CityId
+
+	column CityName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CityName
+
+	column HouseholdId
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: HouseholdId
+
+	column FirstName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FirstName
+
+	column PreferredName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PreferredName
+
+	column LastName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LastName
+
+	column Gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column DateOfBirth
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: DateOfBirth
+
+	column AgeAtChristmasEve
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: AgeAtChristmasEve
+
+	column AgeRange
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeRange
+
+	column StartingScore
+		dataType: decimal
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: StartingScore
+
+	column CurrentScore
+		dataType: decimal
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: CurrentScore
+
+	column ScoreDeltaYearToDate
+		dataType: decimal
+		formatString: +0.00;-0.00;0.00
+		summarizeBy: none
+		sourceColumn: ScoreDeltaYearToDate
+
+	column ListPlacement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ListPlacement
+
+	column Outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	column GiftTier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: GiftTier
+
+	column CoalLumps
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: CoalLumps
+
+	column IsOnTheBubble
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IsOnTheBubble
+
+	column YearsOnRecord
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: YearsOnRecord
+
+	column YearsOnNaughtyList
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: YearsOnNaughtyList
+
+	column LastYearOutcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LastYearOutcome
+
+	column ScoreAsOf
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: ScoreAsOf
+
+	column ScoredAtUtc
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		isHidden
+		summarizeBy: none
+		sourceColumn: ScoredAtUtc
+
+	partition NiceList = entity
+		mode: directLake
+		source
+			entityName: NiceList
+			schemaName: dbo
+			expressionSource: DatabaseQuery

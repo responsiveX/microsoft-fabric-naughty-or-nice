@@ -1,0 +1,55 @@
+/// For each region that is short of coal: the shortfall and the supplier to order from.
+table 'Coal Reorder'
+
+	column CountryCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+	column RegionCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RegionCode
+
+	column RegionKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column RegionName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RegionName
+
+	column ShortfallLumps
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: ShortfallLumps
+
+	column RecommendedSupplier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RecommendedSupplier
+
+	column SupplierSurplusLumps
+		dataType: double
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: SupplierSurplusLumps
+
+	column CoversShortfall
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: CoversShortfall
+
+	partition 'Coal Reorder' = entity
+		mode: directLake
+		source
+			entityName: vCoalReorder
+			schemaName: dbo
+			expressionSource: DatabaseQuery

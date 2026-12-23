@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["NiceList", "Sibling", "YearlyOutcome", "Region", "ScoreBand", "AgeRange", "CoalSupply", "Coal Supply vs Demand", "Coal Reorder", "Gift Supply by Workbench", "Gift Supply vs Demand", "Elf Acceleration"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table NiceList
+ref table Sibling
+ref table YearlyOutcome
+ref table Region
+ref table ScoreBand
+ref table AgeRange
+ref table CoalSupply
+ref table 'Coal Supply vs Demand'
+ref table 'Coal Reorder'
+ref table 'Gift Supply by Workbench'
+ref table 'Gift Supply vs Demand'
+ref table 'Elf Acceleration'

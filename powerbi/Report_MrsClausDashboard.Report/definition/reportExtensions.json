@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/reportExtension/1.0.0/schema.json",
+  "name": "extension",
+  "entities": [
+    {
+      "name": "NiceList",
+      "measures": [
+        {
+          "name": "Demo Countdown",
+          "dataType": "Text",
+          "expression": "VAR HoursLeft = MAX ( 0, INT ( ( DATE ( 2026, 12, 24 ) + TIME ( 10, 0, 0 ) - ( DATE ( 2026, 12, 14 ) + TIME ( 22, 40, 0 ) ) ) * 24 ) ) RETURN SWITCH ( TRUE (), HoursLeft <= 0, \"Santa has left!\", HoursLeft > 48, FORMAT ( INT ( HoursLeft / 24 ), \"0\" ) & \" days \" & FORMAT ( MOD ( HoursLeft, 24 ), \"0\" ) & \" hours\", FORMAT ( HoursLeft, \"0\" ) & \" hours\" )"
+        },
+        {
+          "name": "Demo List As Of",
+          "dataType": "DateTime",
+          "expression": "DATE ( 2026, 12, 14 ) + TIME ( 23, 10, 0 )",
+          "formatString": "yyyy-mm-dd hh:nn"
+        },
+        {
+          "name": "Presents (t)",
+          "dataType": "Double",
+          "expression": "[Nice Children] * 1.2 / 1000",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Coal (t)",
+          "dataType": "Double",
+          "expression": "[Coal Lumps Earned] * 0.4 / 1000",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Sleigh Load (t)",
+          "dataType": "Double",
+          "expression": "( [Nice Children] * 1.2 + [Coal Lumps Earned] * 0.4 ) / 1000",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Cookies Left Out",
+          "dataType": "Integer",
+          "expression": "[Children] * 3",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Santa Calories",
+          "dataType": "Double",
+          "expression": "[Children] * 394.9",
+          "formatString": "#,0"
+        },
+        {
+          "name": "White Milk (L)",
+          "dataType": "Double",
+          "expression": "[Children] * 0.1375",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Chocolate Milk (L)",
+          "dataType": "Double",
+          "expression": "[Children] * 0.0625",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Almond Milk (L)",
+          "dataType": "Double",
+          "expression": "[Children] * 0.03",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Oat Milk (L)",
+          "dataType": "Double",
+          "expression": "[Children] * 0.02",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Naughtiness vs Average",
+          "dataType": "Double",
+          "expression": "VAR Kids = [Children] VAR Share = IF ( Kids >= 2000, DIVIDE ( [Naughty Children], Kids ) ) VAR National = CALCULATE ( DIVIDE ( [Naughty Children], [Children] ), ALLSELECTED ( NiceList[CityName] ) ) VAR Cities = FILTER ( ALLSELECTED ( NiceList[CityName] ), [Children] >= 2000 ) VAR Naughtiest = RANKX ( Cities, DIVIDE ( [Naughty Children], [Children] ), , DESC ) VAR Nicest = RANKX ( Cities, DIVIDE ( [Naughty Children], [Children] ), , ASC ) RETURN IF ( NOT ISBLANK ( Share ) && ( Naughtiest <= 5 || Nicest <= 5 ), DIVIDE ( Share, National ) - 1 )",
+          "formatString": "+0.0%;-0.0%;0.0%"
+        },
+        {
+          "name": "Naughtiness Color",
+          "dataType": "Text",
+          "expression": "IF ( DIVIDE ( [Naughty Children], [Children] ) > CALCULATE ( DIVIDE ( [Naughty Children], [Children] ), ALLSELECTED ( NiceList[CityName] ) ), \"#E5604F\", \"#45B585\" )"
+        },
+        {
+          "name": "Reindeer Ready",
+          "dataType": "Text",
+          "expression": "\"7 of 8\""
+        },
+        {
+          "name": "Fleet Readiness",
+          "dataType": "Double",
+          "expression": "0.905",
+          "formatString": "0%"
+        },
+        {
+          "name": "Dasher Readiness",
+          "dataType": "Double",
+          "expression": "0.98",
+          "formatString": "0%"
+        },
+        {
+          "name": "Dancer Readiness",
+          "dataType": "Double",
+          "expression": "0.96",
+          "formatString": "0%"
+        },
+        {
+          "name": "Prancer Readiness",
+          "dataType": "Double",
+          "expression": "0.92",
+          "formatString": "0%"
+        },
+        {
+          "name": "Vixen Readiness",
+          "dataType": "Double",
+          "expression": "0.99",
+          "formatString": "0%"
+        },
+        {
+          "name": "Comet Readiness",
+          "dataType": "Double",
+          "expression": "0.86",
+          "formatString": "0%"
+        },
+        {
+          "name": "Cupid Readiness",
+          "dataType": "Double",
+          "expression": "0.94",
+          "formatString": "0%"
+        },
+        {
+          "name": "Donner Readiness",
+          "dataType": "Double",
+          "expression": "0.91",
+          "formatString": "0%"
+        },
+        {
+          "name": "Blitzen Readiness",
+          "dataType": "Double",
+          "expression": "0.68",
+          "formatString": "0%"
+        }
+      ]
+    },
+    {
+      "name": "Region",
+      "measures": [
+        {
+          "name": "Local Midnight (UTC)",
+          "dataType": "DateTime",
+          "expression": "VAR Offset = SWITCH ( SELECTEDVALUE ( Region[RegionCode] ), \"NSW\", 660, \"ACT\", 660, \"TAS\", 660, \"VIC\", 660, \"SA\", 630, \"QLD\", 600, \"NT\", 570, \"WA\", 480 ) RETURN IF ( NOT ISBLANK ( Offset ), DATE ( 2026, 12, 25 ) - Offset / 1440 )",
+          "formatString": "dd mmm hh:nn"
+        },
+        {
+          "name": "Stop Weather",
+          "dataType": "Text",
+          "expression": "SWITCH ( SELECTEDVALUE ( Region[RegionCode] ), \"NSW\", \"Warm and clear\", \"ACT\", \"Clear and cool\", \"TAS\", \"Cool, gusty westerlies\", \"VIC\", \"Gusty, light showers\", \"SA\", \"Hot, dry northerlies\", \"QLD\", \"Thunderstorms inland\", \"NT\", \"Monsoon storms\", \"WA\", \"Hot and dry\" )"
+        },
+        {
+          "name": "Stop Temperature (C)",
+          "dataType": "Integer",
+          "expression": "SWITCH ( SELECTEDVALUE ( Region[RegionCode] ), \"NSW\", 22, \"ACT\", 14, \"TAS\", 11, \"VIC\", 17, \"SA\", 27, \"QLD\", 25, \"NT\", 27, \"WA\", 26 )",
+          "formatString": "0"
+        },
+        {
+          "name": "Stop Wind (km/h)",
+          "dataType": "Integer",
+          "expression": "SWITCH ( SELECTEDVALUE ( Region[RegionCode] ), \"NSW\", 15, \"ACT\", 10, \"TAS\", 45, \"VIC\", 35, \"SA\", 30, \"QLD\", 40, \"NT\", 50, \"WA\", 25 )",
+          "formatString": "0"
+        },
+        {
+          "name": "Stop Storm Risk",
+          "dataType": "Double",
+          "expression": "SWITCH ( SELECTEDVALUE ( Region[RegionCode] ), \"NSW\", 0.1, \"ACT\", 0.05, \"TAS\", 0.15, \"VIC\", 0.3, \"SA\", 0.1, \"QLD\", 0.65, \"NT\", 0.8, \"WA\", 0.05 )",
+          "formatString": "0%"
+        },
+        {
+          "name": "Stop Flight Risk",
+          "dataType": "Text",
+          "expression": "SWITCH ( SELECTEDVALUE ( Region[RegionCode] ), \"NSW\", \"Low\", \"ACT\", \"Low\", \"TAS\", \"Medium\", \"VIC\", \"Medium\", \"SA\", \"Low\", \"QLD\", \"High\", \"NT\", \"High\", \"WA\", \"Low\" )"
+        },
+        {
+          "name": "Flight Risk Color",
+          "dataType": "Text",
+          "expression": "SWITCH ( SELECTEDVALUE ( Region[RegionCode] ), \"NSW\", \"#45B585\", \"ACT\", \"#45B585\", \"TAS\", \"#E8B84A\", \"VIC\", \"#E8B84A\", \"SA\", \"#45B585\", \"QLD\", \"#E5604F\", \"NT\", \"#E5604F\", \"WA\", \"#45B585\" )"
+        },
+        {
+          "name": "Riskiest Stop",
+          "dataType": "Text",
+          "expression": "\"Northern Territory\""
+        }
+      ]
+    },
+    {
+      "name": "Elf Acceleration",
+      "measures": [
+        {
+          "name": "Elves On Duty",
+          "dataType": "Integer",
+          "expression": "SUM ( 'Elf Acceleration'[ElvesAssigned] )",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Overtime (h/day)",
+          "dataType": "Double",
+          "expression": "DIVIDE ( 8 * COALESCE ( [Elves To Add], 0 ), [Elves On Duty], 0 )",
+          "formatString": "0.0"
+        },
+        {
+          "name": "Morale",
+          "dataType": "Integer",
+          "expression": "MAX ( 40, ROUND ( 95 - 6 * [Overtime (h/day)], 0 ) )",
+          "formatString": "0"
+        },
+        {
+          "name": "Morale Color",
+          "dataType": "Text",
+          "expression": "VAR M = [Morale] RETURN SWITCH ( TRUE (), M < 70, \"#A3283A\", M < 85, \"#8A6A12\", \"#1F6F4A\" )"
+        },
+        {
+          "name": "Cocoa (mugs/day)",
+          "dataType": "Integer",
+          "expression": "ROUND ( [Elves On Duty] * ( 3 + [Overtime (h/day)] / 2 ), 0 )",
+          "formatString": "#,0"
+        }
+      ]
+    }
+  ]
+}
